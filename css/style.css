@@ -153,6 +153,7 @@ details.faq-item[open] > summary { margin-bottom: 0; padding-bottom: 10px; }
 details.faq-item > summary:hover { background: var(--gray-50); }
 details.faq-item > summary:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
 details.faq-item > summary + p { margin: 0; padding: 0 20px 18px; }
+details.faq-item > summary + p a { color: var(--blue); }
 details.faq-item:hover { transform: none; box-shadow: var(--shadow); }
 
 /* ── COLLAPSIBLE SPEC TABLE ─────────────────────── */
