@@ -680,19 +680,22 @@
     </div>
     <div class="reviews-more-wrap" id="reviewsMore" hidden>
       <button type="button" class="btn-load-more" id="reviewsLoadMore">Load more reviews</button>
+      <button type="button" class="btn-load-less" id="reviewsShowLess" hidden>Show less</button>
     </div>
     <script>
     (function(){
       var grid = document.getElementById('reviewsGrid');
       var wrap = document.getElementById('reviewsMore');
       var loadBtn = document.getElementById('reviewsLoadMore');
-      if (!grid || !wrap || !loadBtn) return;
+      var lessBtn = document.getElementById('reviewsShowLess');
+      if (!grid || !wrap || !loadBtn || !lessBtn) return;
       var cards = Array.prototype.slice.call(grid.querySelectorAll('.review-card'));
       if (!cards.length) return;
       // One screen of reviews = two rows, so the batch follows the column count:
       // 3 across on desktop, 2 on tablet, 1 on a phone (3 there, or it looks thin).
       function step(){ return window.innerWidth <= 520 ? 3 : window.innerWidth <= 800 ? 4 : 6; }
-      var shown = 0;
+      var firstBatch = Math.min(step(), cards.length);
+      var shown = firstBatch;
 
       cards.forEach(function(card){
         var quote = card.querySelector('.review-text');
@@ -705,6 +708,10 @@
           var open = card.classList.toggle('open');
           btn.textContent = open ? 'Less' : 'More';
           btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          // The column width may have changed while this card was open, and
+          // syncButtons() skips open cards, so re-measure now or the button can
+          // survive as a control that does nothing.
+          if (!open) syncButtons();
         });
         quote.parentNode.insertBefore(btn, quote.nextSibling);
         card.moreBtn = btn;
@@ -720,19 +727,46 @@
         });
       }
 
-      function reveal(){
-        shown = Math.min(shown + step(), cards.length);
+      function render(){
         cards.forEach(function(card, i){ card.hidden = i >= shown; });
         var left = cards.length - shown;
         loadBtn.textContent = 'Load more reviews (' + left + ' more)';
-        wrap.hidden = left <= 0;
+        loadBtn.hidden = left <= 0;
+        lessBtn.hidden = shown <= firstBatch;
+        wrap.hidden = loadBtn.hidden && lessBtn.hidden;
         syncButtons();
       }
 
-      loadBtn.addEventListener('click', reveal);
+      function showMore(){
+        var hadFocus = document.activeElement === loadBtn;
+        shown = Math.min(shown + step(), cards.length);
+        render();
+        // Never leave focus on a button we just hid: the browser drops focus to
+        // <body> and the next Tab restarts from the top of the page.
+        if (hadFocus && loadBtn.hidden) lessBtn.focus({ preventScroll: true });
+      }
+
+      // Collapsing 37 cards back to 6 removes most of the page under the reader,
+      // so if the band's top has scrolled off, pull it back under the sticky header.
+      function showLess(){
+        var hadFocus = document.activeElement === lessBtn;
+        shown = firstBatch;
+        render();
+        if (hadFocus && !loadBtn.hidden) loadBtn.focus({ preventScroll: true });
+        var strip = document.getElementById('reviews');
+        var top = strip ? strip.getBoundingClientRect().top : 0;
+        if (top < 0) {
+          var head = document.querySelector('header');
+          var pad = head ? head.getBoundingClientRect().height + 12 : 70;
+          window.scrollTo({ top: window.scrollY + top - pad, behavior: 'smooth' });
+        }
+      }
+
+      loadBtn.addEventListener('click', showMore);
+      lessBtn.addEventListener('click', showLess);
       window.addEventListener('resize', syncButtons);
       grid.classList.add('reviews-ready');
-      reveal();
+      render();
     })();
     </script>
   </div>

@@ -235,17 +235,25 @@ details.faq-item:hover { transform: none; box-shadow: var(--shadow); }
 .reviews-grid .review-card { display: flex; flex-direction: column; }
 .reviews-grid .review-card[hidden] { display: none; }
 .reviews-grid.reviews-ready .review-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; margin-bottom: 4px; }
-.reviews-grid.reviews-ready .review-card.open .review-text { display: block; }
+/* display:block un-clamps the -webkit-box path; line-clamp: none is needed as well,
+   or an engine that ships the standard longhand would keep an expanded card clamped. */
+.reviews-grid.reviews-ready .review-card.open .review-text { display: block; -webkit-line-clamp: none; line-clamp: none; }
 .reviews-grid .review-author { margin-top: auto; }
 .review-more { align-self: flex-start; background: none; border: 0; padding: 0 0 8px; font: inherit; font-size: 13px; font-weight: 700; font-style: normal; color: var(--blue); cursor: pointer; }
 .review-more:hover { text-decoration: underline; }
 .review-more[hidden] { display: none; }
 .review-more:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 3px; }
-.reviews-more-wrap { display: flex; justify-content: center; margin-top: 18px; }
+.reviews-more-wrap { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .reviews-more-wrap[hidden] { display: none; }
 .btn-load-more { background: white; border: 1px solid var(--gold-line); border-radius: var(--radius); padding: 11px 26px; font-size: 14px; font-weight: 700; color: var(--navy); cursor: pointer; box-shadow: var(--shadow); transition: background 0.18s ease, border-color 0.18s ease; }
 .btn-load-more:hover { background: var(--orange-light); border-color: var(--gold-ink); }
 .btn-load-more:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.btn-load-more[hidden], .btn-load-less[hidden] { display: none; }
+/* Secondary to Load more, so no fill and no shadow -- it undoes an action
+   rather than offering a new one. */
+.btn-load-less { background: transparent; border: 1px solid var(--gold-line); border-radius: var(--radius); padding: 11px 22px; font-size: 14px; font-weight: 700; color: var(--gray-600); cursor: pointer; transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease; }
+.btn-load-less:hover { background: white; color: var(--navy); border-color: var(--gold-ink); }
+.btn-load-less:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 @media(max-width:800px){ .reviews-grid { grid-template-columns: repeat(2, 1fr); } }
 @media(max-width:520px){ .reviews-grid { grid-template-columns: 1fr; } }
 .review-stars { color: #f59e0b; font-size: 15px; margin-bottom: 8px; letter-spacing: 1px; }
