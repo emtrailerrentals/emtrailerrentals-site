@@ -142,6 +142,45 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-
 .faq-item summary { font-weight: 700; color: var(--navy); cursor: pointer; font-size: 15px; }
 .faq-item[open] summary { margin-bottom: 8px; }
 .faq-item summary + p { font-size: 14px; color: var(--gray-600); line-height: 1.6; }
+/* Accordion form — details/summary. Applies to the homepage FAQ and the 15 area
+   pages, replacing the browser's default disclosure triangle with a chevron. */
+details.faq-item { padding: 0; overflow: hidden; }
+details.faq-item > summary { list-style: none; display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 18px 20px; margin: 0; }
+details.faq-item > summary::-webkit-details-marker { display: none; }
+details.faq-item > summary::after { content: ''; flex: 0 0 auto; width: 9px; height: 9px; margin-top: 6px; border-right: 2.5px solid var(--gray-400); border-bottom: 2.5px solid var(--gray-400); transform: rotate(45deg); transition: transform 0.2s ease, border-color 0.2s ease; }
+details.faq-item[open] > summary::after { transform: rotate(-135deg); border-color: var(--gold-ink); }
+details.faq-item[open] > summary { margin-bottom: 0; padding-bottom: 10px; }
+details.faq-item > summary:hover { background: var(--gray-50); }
+details.faq-item > summary:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+details.faq-item > summary + p { margin: 0; padding: 0 20px 18px; }
+details.faq-item:hover { transform: none; box-shadow: var(--shadow); }
+
+/* ── COLLAPSIBLE SPEC TABLE ─────────────────────── */
+.spec-toggle { margin-top: 40px; background: white; border: 1px solid var(--gray-200); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.spec-toggle > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 20px; font-weight: 700; color: var(--navy); font-size: 15px; cursor: pointer; }
+.spec-toggle > summary::-webkit-details-marker { display: none; }
+.spec-toggle > summary::after { content: ''; flex: 0 0 auto; width: 9px; height: 9px; border-right: 2.5px solid var(--gray-400); border-bottom: 2.5px solid var(--gray-400); transform: rotate(45deg); transition: transform 0.2s ease, border-color 0.2s ease; }
+.spec-toggle[open] > summary::after { transform: rotate(-135deg); border-color: var(--gold-ink); }
+.spec-toggle > summary:hover { background: var(--gray-50); }
+.spec-toggle > summary:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+.spec-toggle .table-wrap { margin: 0; border-top: 1px solid var(--gray-200); }
+.spec-toggle .spec-table { border: none; border-radius: 0; }
+
+/* On a phone the 8-column comparison is wider than the screen, so each row
+   becomes a labelled card instead of hiding behind a horizontal scrollbar. */
+@media (max-width: 700px) {
+  .spec-toggle .table-wrap { overflow-x: visible; }
+  .spec-toggle .spec-table { display: block; min-width: 0; font-size: 13px; }
+  .spec-toggle .spec-table caption { display: block; padding: 14px 14px 4px; }
+  .spec-toggle .spec-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .spec-toggle .spec-table tbody { display: block; padding: 10px 12px 12px; }
+  .spec-toggle .spec-table tbody tr { display: block; border: 1px solid var(--gray-200); border-radius: 8px; overflow: hidden; margin-bottom: 10px; }
+  .spec-toggle .spec-table tbody tr:last-child { margin-bottom: 0; }
+  .spec-toggle .spec-table tbody th[scope="row"] { display: block; background: var(--navy); color: white; font-size: 14px; padding: 10px 13px; white-space: normal; border-bottom: none; }
+  .spec-toggle .spec-table tbody tr td { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; text-align: right; padding: 9px 13px; border-bottom: 1px solid var(--gray-100); background: white; }
+  .spec-toggle .spec-table tbody tr td:last-child { border-bottom: none; }
+  .spec-toggle .spec-table tbody td::before { content: attr(data-lbl); font-weight: 600; color: var(--gray-600); text-align: left; flex: 0 0 auto; }
+}
 
 /* ── AREA CHIPS ─────────────────────────────── */
 .area-chips { display: flex; flex-wrap: wrap; gap: 8px; }
