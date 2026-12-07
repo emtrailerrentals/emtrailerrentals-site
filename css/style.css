@@ -12,6 +12,8 @@
   --orange-bright: #F0C24B;
   --orange-light: #FDF8E7;
   --gold-ink: #9A7B0A;
+  --gold-line: #E0D3A6;
+  --gold-line-soft: #E8DCB8;
   --green: #16a34a;
   --green-light: #dcfce7;
   --gray-50: #F5F5F7;
@@ -207,27 +209,45 @@ details.faq-item:hover { transform: none; box-shadow: var(--shadow); }
 .btn-cta-primary svg, .btn-cta-phone svg { width: 18px; height: 18px; }
 
 /* ── REVIEWS STRIP ─────────────────────────────── */
-.reviews-strip { background: var(--gray-50); border-top: 1px solid var(--gray-200); border-bottom: 1px solid var(--gray-200); padding: 40px 0; }
+.reviews-strip { background: var(--orange-light); border-top: 1px solid var(--gold-line); border-bottom: 1px solid var(--gold-line); padding: 40px 0; }
 .reviews-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
 .reviews-header-left { display: flex; align-items: center; gap: 10px; }
 .google-icon { width: 24px; height: 24px; flex-shrink: 0; }
 .reviews-header-title { font-size: 18px; font-weight: 800; color: var(--navy); }
-.reviews-header-right { display: flex; align-items: center; gap: 6px; }
+.reviews-header-right { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .reviews-overall-stars { color: #f59e0b; font-size: 18px; letter-spacing: 1px; }
 .reviews-overall-score { font-size: 18px; font-weight: 800; color: var(--gray-800); }
-.reviews-overall-count { font-size: 14px; color: var(--gray-400); }
+.reviews-overall-count { font-size: 14px; color: var(--gray-600); white-space: nowrap; }
+/* "Write a Review" -- deliberately outlined rather than filled gold, so it does
+   not compete with the Book Now CTA in the header. Opens Google's own form. */
+.btn-review { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; background: white; border: 1px solid var(--gold-line); border-radius: var(--radius); padding: 8px 14px; font-size: 13px; font-weight: 700; color: var(--navy); text-decoration: none; white-space: nowrap; box-shadow: var(--shadow); transition: background 0.18s ease, border-color 0.18s ease; }
+.btn-review::before { content: '\2605'; color: #f59e0b; font-size: 14px; line-height: 1; }
+.btn-review:hover { background: var(--orange-light); border-color: var(--gold-ink); color: var(--navy); }
+.btn-review:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+@media(max-width:520px){ .btn-review { margin-left: 0; } }
 .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.review-card { background: white; border-radius: var(--radius); padding: 18px 20px; border: 1px solid var(--gray-100); box-shadow: var(--shadow); }
-/* Auto-rotating review carousel (homepage) */
-.reviews-carousel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-.reviews-carousel::-webkit-scrollbar { display: none; }
-.reviews-carousel .review-card { flex: 0 0 calc((100% - 32px) / 3); scroll-snap-align: start; display: flex; flex-direction: column; }
-.reviews-carousel .review-text { flex: 1; }
-@media(max-width:800px){ .reviews-carousel .review-card { flex-basis: calc((100% - 16px) / 2); } }
-@media(max-width:520px){ .reviews-carousel .review-card { flex-basis: 100%; } }
-.reviews-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 14px; }
-.reviews-dot { width: 8px; height: 8px; flex: 0 0 auto; border-radius: 50%; background: var(--gray-100); border: none; padding: 0; cursor: pointer; transition: background 0.2s; }
-.reviews-dot.active { background: var(--orange); }
+.review-card { background: white; border-radius: var(--radius); padding: 18px 20px; border: 1px solid var(--gold-line-soft); box-shadow: var(--shadow); }
+/* Review grid (homepage). A grid row is only as tall as the tallest card in
+   THAT row, unlike the flex carousel this replaced, where the longest of all
+   37 reviews set the height for every card. Long quotes collapse to 4 lines
+   behind a More/Less toggle; the clamp is gated on .reviews-ready so that with
+   JavaScript off every review still renders in full. */
+.reviews-grid .review-card { display: flex; flex-direction: column; }
+.reviews-grid .review-card[hidden] { display: none; }
+.reviews-grid.reviews-ready .review-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; margin-bottom: 4px; }
+.reviews-grid.reviews-ready .review-card.open .review-text { display: block; }
+.reviews-grid .review-author { margin-top: auto; }
+.review-more { align-self: flex-start; background: none; border: 0; padding: 0 0 8px; font: inherit; font-size: 13px; font-weight: 700; font-style: normal; color: var(--blue); cursor: pointer; }
+.review-more:hover { text-decoration: underline; }
+.review-more[hidden] { display: none; }
+.review-more:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 3px; }
+.reviews-more-wrap { display: flex; justify-content: center; margin-top: 18px; }
+.reviews-more-wrap[hidden] { display: none; }
+.btn-load-more { background: white; border: 1px solid var(--gold-line); border-radius: var(--radius); padding: 11px 26px; font-size: 14px; font-weight: 700; color: var(--navy); cursor: pointer; box-shadow: var(--shadow); transition: background 0.18s ease, border-color 0.18s ease; }
+.btn-load-more:hover { background: var(--orange-light); border-color: var(--gold-ink); }
+.btn-load-more:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+@media(max-width:800px){ .reviews-grid { grid-template-columns: repeat(2, 1fr); } }
+@media(max-width:520px){ .reviews-grid { grid-template-columns: 1fr; } }
 .review-stars { color: #f59e0b; font-size: 15px; margin-bottom: 8px; letter-spacing: 1px; }
 .review-text { font-size: 14px; color: var(--gray-700); line-height: 1.6; margin-bottom: 10px; font-style: italic; }
 .review-author { font-size: 13px; font-weight: 700; color: var(--gray-800); }

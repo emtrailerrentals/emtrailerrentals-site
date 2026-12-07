@@ -451,9 +451,10 @@
         <span class="reviews-overall-stars">★★★★★</span>
         <span class="reviews-overall-score">5.0</span>
         <span class="reviews-overall-count">· 39 reviews</span>
+        <a class="btn-review" href="https://search.google.com/local/writereview?placeid=ChIJ673IIxJ7TYcRkMsSPHqjgro" target="_blank" rel="noopener">Write a Review</a>
       </div>
     </div>
-    <div class="reviews-grid reviews-carousel" id="reviewsCarousel">
+    <div class="reviews-grid" id="reviewsGrid">
       <div class="review-card">
         <div class="review-stars">★★★★★</div>
         <p class="review-text">"I rented a car hauler from Eagle Mountain Trailer Rental and had a great experience. The trailer was very nice and in great condition, and it made hauling my car easy. The staff were fast and friendly, and the whole process was quick and smooth. I would definitely recommend them and will rent from them again!"</p>
@@ -677,47 +678,61 @@
         <div class="review-location">March 2026 · Google Review</div>
       </div>
     </div>
-    <div class="reviews-dots" id="reviewsDots" aria-label="Review pages"></div>
+    <div class="reviews-more-wrap" id="reviewsMore" hidden>
+      <button type="button" class="btn-load-more" id="reviewsLoadMore">Load more reviews</button>
+    </div>
     <script>
     (function(){
-      var car = document.getElementById('reviewsCarousel');
-      var dotsWrap = document.getElementById('reviewsDots');
-      if (!car || !dotsWrap) return;
-      var cards = car.querySelectorAll('.review-card');
-      function perView(){ return window.innerWidth <= 520 ? 1 : window.innerWidth <= 800 ? 2 : 3; }
-      function pages(){ return Math.ceil(cards.length / perView()); }
-      function buildDots(){
-        dotsWrap.innerHTML = '';
-        for (var i = 0; i < pages(); i++) {
-          var b = document.createElement('button');
-          b.className = 'reviews-dot';
-          b.setAttribute('aria-label', 'Reviews page ' + (i + 1));
-          b.dataset.page = i;
-          b.addEventListener('click', function(){ goTo(+this.dataset.page); restart(); });
-          dotsWrap.appendChild(b);
-        }
-        markActive();
+      var grid = document.getElementById('reviewsGrid');
+      var wrap = document.getElementById('reviewsMore');
+      var loadBtn = document.getElementById('reviewsLoadMore');
+      if (!grid || !wrap || !loadBtn) return;
+      var cards = Array.prototype.slice.call(grid.querySelectorAll('.review-card'));
+      if (!cards.length) return;
+      // One screen of reviews = two rows, so the batch follows the column count:
+      // 3 across on desktop, 2 on tablet, 1 on a phone (3 there, or it looks thin).
+      function step(){ return window.innerWidth <= 520 ? 3 : window.innerWidth <= 800 ? 4 : 6; }
+      var shown = 0;
+
+      cards.forEach(function(card){
+        var quote = card.querySelector('.review-text');
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'review-more';
+        btn.textContent = 'More';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.addEventListener('click', function(){
+          var open = card.classList.toggle('open');
+          btn.textContent = open ? 'Less' : 'More';
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        quote.parentNode.insertBefore(btn, quote.nextSibling);
+        card.moreBtn = btn;
+        card.quote = quote;
+      });
+
+      // A card only needs a More link if its quote is actually being cut off,
+      // and that depends on the column width, so it is re-checked on resize.
+      function syncButtons(){
+        cards.forEach(function(card){
+          if (card.hidden || card.classList.contains('open')) return;
+          card.moreBtn.hidden = card.quote.scrollHeight <= card.quote.clientHeight + 2;
+        });
       }
-      function pageWidth(){ return car.clientWidth + 16; }
-      function currentPage(){ return Math.round(car.scrollLeft / pageWidth()); }
-      function goTo(p){ car.scrollTo({ left: p * pageWidth(), behavior: 'smooth' }); }
-      function markActive(){
-        var cur = Math.min(currentPage(), pages() - 1);
-        dotsWrap.querySelectorAll('.reviews-dot').forEach(function(d, i){ d.classList.toggle('active', i === cur); });
+
+      function reveal(){
+        shown = Math.min(shown + step(), cards.length);
+        cards.forEach(function(card, i){ card.hidden = i >= shown; });
+        var left = cards.length - shown;
+        loadBtn.textContent = 'Load more reviews (' + left + ' more)';
+        wrap.hidden = left <= 0;
+        syncButtons();
       }
-      var timer = null;
-      function tick(){ var next = currentPage() + 1; goTo(next >= pages() ? 0 : next); }
-      function start(){ if (!timer) timer = setInterval(tick, 5000); }
-      function stop(){ clearInterval(timer); timer = null; }
-      function restart(){ stop(); start(); }
-      car.addEventListener('mouseenter', stop);
-      car.addEventListener('mouseleave', start);
-      car.addEventListener('touchstart', function(){ stop(); }, { passive: true });
-      car.addEventListener('touchend', function(){ setTimeout(start, 8000); }, { passive: true });
-      car.addEventListener('scroll', function(){ requestAnimationFrame(markActive); }, { passive: true });
-      window.addEventListener('resize', buildDots);
-      buildDots();
-      start();
+
+      loadBtn.addEventListener('click', reveal);
+      window.addEventListener('resize', syncButtons);
+      grid.classList.add('reviews-ready');
+      reveal();
     })();
     </script>
   </div>

@@ -404,6 +404,8 @@
         if (hay.indexOf(t[0]) !== -1) { trailer = t[1]; break; }
       }
       gtag('event', 'book_click', { send_to: GA4_ID, trailer_type: trailer, link_text: text, link_url: href });
+    } else if (href.indexOf('search.google.com/local/writereview') !== -1) {
+      gtag('event', 'review_click', { send_to: GA4_ID, link_text: text });
     } else if (href.indexOf('tel:') === 0) {
       gtag('event', 'phone_click', { send_to: GA4_ID, link_text: text });
     } else if (href.indexOf('mailto:') === 0) {
