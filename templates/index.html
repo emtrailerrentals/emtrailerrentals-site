@@ -31,7 +31,7 @@
 <meta name="geo.region" content="US-UT">
 <meta name="geo.placename" content="Eagle Mountain, Utah">
 <link rel="preload" as="image" href="/images/hero-dump.jpg" fetchpriority="high">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=20261223c">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -223,6 +223,7 @@
       <h2 class="section-title">Our Trailer Fleet</h2>
       <p class="section-sub">Six trailer types to handle every hauling job in Eagle Mountain and Utah County. New here? Start with our <a href="/trailer-rental-utah-county/">complete guide to trailer rental in Utah County</a>.</p>
     </div>
+    <div class="pk-hl"></div>
     <div class="card-grid-3">
 
       <div class="trailer-card-full">
@@ -966,5 +967,52 @@
 
 <a href="https://emtrailerrentals.hqrent.com/" target="_blank" rel="noopener" class="sticky-mobile">Book a Trailer — Open 24/7</a>
 <script src="chat-widget.js"></script>
+<script>
+(function(){
+  // Lights up the homepage's own trailer cards for the load a renter picks.
+  var LOADS = [
+    { id:'move',    label:'Furniture or a move',      fit:['enclosed','enclosed20','utility'],
+      tip:'<strong>Go enclosed to keep it dry and locked.</strong> The 24ft trailer holds a full household move, and the 20ft enclosed car hauler works as a moving trailer too. For a few big pieces on a dry day, the open utility trailer is the lowest-cost pick.' },
+    { id:'vehicle', label:'A car or truck',           fit:['carhauler','equipment','enclosed20','enclosed'],
+      tip:'<strong>The 22ft car hauler and the 14k equipment trailer</strong> take cars and trucks on an open deck with slide-out ramps. To keep it out of the weather and out of sight, take the 20ft enclosed car hauler or the 24ft enclosed trailer.' },
+    { id:'junk',    label:'Demo debris or junk',      fit:['dump'],
+      tip:'<strong>The 14k dump trailer</strong> carries 9,800 lb and tips it out at the dump, so there is no shoveling. Concrete chunks and large rocks are fine if you load them by hand. Dropping them in with a skid steer or excavator damages the floor.' },
+    { id:'yard',    label:'Gravel, mulch or brush',   fit:['dump','utility'],
+      tip:'<strong>Dirt, gravel and rock get heavy fast,</strong> so take the dump trailer and let it unload itself. For mulch, plants or sod, the open utility trailer (1,945 lb payload) is the lower-cost pick.' },
+    { id:'atv',     label:'An ATV or side-by-side',   fit:['utility','carhauler','enclosed','enclosed20'],
+      tip:'<strong>The utility trailer\u2019s ramp</strong> fits most ATVs, dirt bikes and side-by-sides under 60 inches wide. For a wider UTV or more than one machine, take the 22ft car hauler. To keep them out of the weather, take the 24ft enclosed trailer or the 20ft enclosed car hauler.' },
+    { id:'machine', label:'A skid steer or tractor',  fit:['equipment','carhauler','dump'],
+      tip:'<strong>Skid steers, mini excavators and compact tractors</strong> go on the 14k equipment trailer: 10,200 lb payload, dovetail ramps and a winch. Plan on a 3/4-ton truck with a brake controller. The car hauler and the dump trailer also work for lighter machines.' }
+  ];
+  var KEYS = ['utility','enclosed','dump','carhauler','enclosed20','equipment']; // card order in the fleet grid
+  var mount = document.querySelector('.pk-hl');
+  var grid = document.querySelector('#trailers .card-grid-3');
+  if (!mount || !grid) return;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.trailer-card-full'));
+  cards.forEach(function(c, i){ c.setAttribute('data-key', KEYS[i] || ''); });
+  var hint = 'Tap what you are hauling and the trailers that fit will light up.';
+  mount.innerHTML = '<p class="pk-ask">I need to haul…</p><div class="pk-chips" role="group" aria-label="What are you hauling?">'
+    + LOADS.map(function(l){ return '<button type="button" class="pk-chip" data-load="'+l.id+'" aria-pressed="false">'+l.label+'</button>'; }).join('')
+    + '</div><p class="pk-tip" aria-live="polite">'+hint+'</p>';
+  var tip = mount.querySelector('.pk-tip');
+  function pick(id){
+    var load = null; LOADS.forEach(function(l){ if (l.id===id) load=l; });
+    mount.querySelectorAll('.pk-chip').forEach(function(b){ b.setAttribute('aria-pressed', String(!!load && b.getAttribute('data-load')===id)); });
+    grid.classList.toggle('pk-on', !!load);
+    tip.classList.toggle('is-set', !!load);
+    tip.innerHTML = load ? load.tip + ' <button type="button" class="pk-clear">Show all trailers</button>' : hint;
+    cards.forEach(function(c){
+      var rank = load ? load.fit.indexOf(c.getAttribute('data-key')) : -1;
+      c.classList.toggle('is-match', rank > -1);
+      c.style.order = load ? (rank > -1 ? rank : 10) : '';
+    });
+  }
+  mount.addEventListener('click', function(e){
+    if (e.target.closest('.pk-clear')) { pick(null); return; }
+    var c = e.target.closest('.pk-chip');
+    if (c) pick(c.getAttribute('aria-pressed')==='true' ? null : c.getAttribute('data-load'));
+  });
+})();
+</script>
 </body>
 </html>
