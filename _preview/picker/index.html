@@ -245,8 +245,10 @@
 .pk[data-pk="fleet"] > .pk-tip { max-width: 680px; margin-left: auto; margin-right: auto; }
 .pk-all-wrap { text-align: center; }
 
-.pv-a,.pv-b,.pv-c{display:none}
-.pv-mode-a .pv-a,.pv-mode-b .pv-b,.pv-mode-c .pv-c{display:block}
+.pv-a,.pv-b,.pv-c,.pv-d{display:none}
+.pv-mode-a .pv-a,.pv-mode-b .pv-b,.pv-mode-c .pv-c,.pv-mode-d .pv-d{display:block}
+.pv-d .pk-all-wrap{display:none}
+.pk-band.pv-d{border-top:1px solid var(--gray-200)}
 .pv-mode-c .pv-hide-c{display:none}
 body{padding-bottom:84px}
 .pv-bar{position:fixed;left:0;right:0;bottom:0;z-index:1000;background:#FDF8E7;border-top:3px solid #E8B923;box-shadow:0 -6px 20px rgba(15,30,48,.18);padding:10px 12px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-family:inherit}
@@ -494,6 +496,7 @@ body{padding-bottom:84px}
     </details>
   </div>
 </section>
+<section class="pk-band pv-d"><div class="container"><div class="text-center"><h2 class="section-title">Not sure which trailer fits?</h2><p class="section-sub">Tap what you are hauling to see the trailers that fit, with a quick tip on each.</p></div><div class="pk" data-pk="band"></div></div></section>
 
 <div class="divider"></div>
 
@@ -1065,9 +1068,10 @@ body{padding-bottom:84px}
 
 <div class="pv-bar" role="group" aria-label="Preview options">
   <p>Preview only, not on your live site. Pick a spot:</p>
-  <button type="button" data-mode="a">A · In the top banner</button>
-  <button type="button" data-mode="b">B · Section under it</button>
-  <button type="button" data-mode="c">C · In the fleet section</button>
+  <button type="button" data-mode="a">A · Top banner</button>
+  <button type="button" data-mode="b">B · Under banner</button>
+  <button type="button" data-mode="c">C · In fleet</button>
+  <button type="button" data-mode="d">D · Under fleet</button>
 </div>
 <script>
 (function(){
@@ -1153,9 +1157,9 @@ body{padding-bottom:84px}
 
 <script>
 {
-  const spots = { a: '.pk-hero', b: '.pk-band', c: '#trailers' };
+  const spots = { a: '.pk-hero', b: '.pk-band.pv-b', c: '#trailers', d: '.pk-band.pv-d' };
   const set = (m, scroll) => {
-    document.body.classList.remove('pv-mode-a', 'pv-mode-b', 'pv-mode-c');
+    document.body.classList.remove('pv-mode-a', 'pv-mode-b', 'pv-mode-c', 'pv-mode-d');
     document.body.classList.add('pv-mode-' + m);
     document.querySelectorAll('.pv-bar button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
     if (scroll) {
@@ -1163,7 +1167,7 @@ body{padding-bottom:84px}
       if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
     }
   };
-  const fromHash = () => (location.hash.match(/^#option-([abc])$/) || [0, 'a'])[1];
+  const fromHash = () => (location.hash.match(/^#option-([abcd])$/) || [0, 'a'])[1];
   document.querySelectorAll('.pv-bar button').forEach(b => b.addEventListener('click', () => {
     try { history.replaceState(null, '', '#option-' + b.dataset.mode); } catch (e) {}
     set(b.dataset.mode, true);
