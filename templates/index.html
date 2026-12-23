@@ -31,7 +31,7 @@
 <meta name="geo.region" content="US-UT">
 <meta name="geo.placename" content="Eagle Mountain, Utah">
 <link rel="preload" as="image" href="/images/hero-dump.jpg" fetchpriority="high">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=20261223b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -398,6 +398,9 @@
     </details>
   </div>
 </section>
+
+<!-- LOAD PICKER -->
+<section class="pk-band" id="trailer-picker"><div class="container"><div class="text-center"><h2 class="section-title">Not sure which trailer fits?</h2><p class="section-sub">Tap what you are hauling to see the trailers that fit, with a quick tip on each.</p></div><div class="pk" data-pk="band"></div></div></section>
 
 <div class="divider"></div>
 
@@ -966,5 +969,55 @@
 
 <a href="https://emtrailerrentals.hqrent.com/" target="_blank" rel="noopener" class="sticky-mobile">Book a Trailer — Open 24/7</a>
 <script src="chat-widget.js"></script>
+<script>
+(function(){
+  // Trailer facts come from each trailer's own page on the site.
+  var T = {
+    utility:   { type:'utility',   label:'Utility trailer',     name:'7×14 Utility Trailer',        line:'Open deck with a ramp for yard projects, ATVs and light loads.', specs:[['Payload','1,945 lb'],['Deck',"14' × 7'"]], day:'{{UTILITY_DAY}}', img:'images/Utility-trailer.jpg', thumb:'images/thumbs/Utility-trailer.jpg', url:'/utility-trailer-rental/', book:'https://emtrailerrentals.hqrent.com/utility-trailer/04e9dc31-3923-48' },
+    enclosed:  { type:'enclosed',  label:'Enclosed trailer',    name:'24ft Enclosed Trailer',       line:'Lockable and weather-tight, sized for full household moves.', specs:[['Payload','6,130 lb'],['Inside',"24' × 8'6\" × 7' tall"]], day:'{{ENCLOSED_DAY}}', img:'images/enclosed-side.jpg', thumb:'images/thumbs/enclosed-side.jpg', url:'/enclosed-trailer-rental/', book:'https://emtrailerrentals.hqrent.com/enclosed-trailer/881c61b9-4056-46' },
+    dump:      { type:'dump',      label:'Dump trailer',        name:'7×14 Dump Trailer 14k',       line:'Hydraulic dump bed for dirt, rock, yard waste and demo debris.', specs:[['Payload','9,800 lb'],['Bed',"14' × 7'"]], day:'{{DUMP_DAY}}', img:'images/hero-dump.jpg', thumb:'images/thumbs/hero-dump.jpg', url:'/dump-trailer-rental/', book:'https://emtrailerrentals.hqrent.com/dump-trailer/fd6c01d8-f15f-4c' },
+    carhauler: { type:'car',       label:'Car hauler',          name:'8.5×22 Car Hauler',           line:'Drive-over fenders and slide-out ramps for cars, trucks and UTVs.', specs:[['Payload','~7,000 lb'],['Deck',"22' × 8.5'"]], day:'{{CAR_HAULER_DAY}}', img:'images/car-hauler-side.jpg', thumb:'images/thumbs/car-hauler-side.jpg', url:'/car-hauler-rental/', book:'https://emtrailerrentals.hqrent.com/car-hauler-trailers/0dea4ea1-4884-4e' },
+    enclosed20:{ type:'car enclosed', label:'Enclosed car hauler', name:'8.5×20 Enclosed Car Hauler', line:'A car under cover, or a move. Rear ramp and a 36" side door.', specs:[['Max load','~6,500 lb'],['Box',"20' × 8.5'"]], day:'{{ENCLOSED_20_DAY}}', img:'images/enclosed-ch-side-door.jpg', thumb:'images/thumbs/enclosed-ch-side-door.jpg', url:'/enclosed-car-hauler-rental/', book:'https://emtrailerrentals.hqrent.com/enclosed-trailer/d9586049-e0ed-47' },
+    equipment: { type:'equipment', label:'Equipment trailer',   name:'22×8.5 Equipment Trailer 14k', line:'Dovetail ramps and a 12,000 lb winch for skid steers and tractors.', specs:[['Payload','10,200 lb'],['Deck',"22' × 8.5'"]], day:'{{RAWMAX_6_DAY}}', img:'images/rawmaxx-side.jpg', thumb:'images/thumbs/rawmaxx-side.jpg', url:'/equipment-trailer-rental/', book:'https://emtrailerrentals.hqrent.com/car-hauler-trailers/6dc475ce-434c-43' }
+  };
+  var LOADS = [
+    { id:'move',    label:'Furniture or a move',      fit:['enclosed','enclosed20','utility'],
+      tip:'<strong>Go enclosed to keep it dry and locked.</strong> The 24ft trailer holds a full household move, and the 20ft enclosed car hauler works as a moving trailer too. For a few big pieces on a dry day, the open utility trailer is the lowest-cost pick.' },
+    { id:'vehicle', label:'A car or truck',           fit:['carhauler','enclosed20'],
+      tip:'<strong>The 22ft car hauler</strong> takes full-size trucks, SUVs and classic cars on drive-over fenders and slide-out ramps. To keep it out of the weather and out of sight, take the 20ft enclosed car hauler.' },
+    { id:'junk',    label:'Demo debris or junk',      fit:['dump'],
+      tip:'<strong>The 14k dump trailer</strong> carries 9,800 lb and tips it out at the dump, so there is no shoveling. Concrete chunks and large rocks are fine if you load them by hand. Dropping them in with a skid steer or excavator damages the floor.' },
+    { id:'yard',    label:'Gravel, mulch or brush',   fit:['dump','utility'],
+      tip:'<strong>Dirt, gravel and rock get heavy fast,</strong> so take the dump trailer and let it unload itself. For mulch, plants or sod, the open utility trailer (1,945 lb payload) is the lower-cost pick.' },
+    { id:'atv',     label:'An ATV or side-by-side',   fit:['utility','carhauler'],
+      tip:'<strong>The utility trailer\u2019s ramp</strong> fits most ATVs, dirt bikes and side-by-sides under 60 inches wide. For a wider UTV or more than one machine, take the 22ft car hauler.' },
+    { id:'machine', label:'A skid steer or tractor',  fit:['equipment','carhauler'],
+      tip:'<strong>Skid steers, mini excavators and compact tractors</strong> go on the 14k equipment trailer: 10,200 lb payload, dovetail ramps and a winch. Plan on a 3/4-ton truck with a brake controller. Lighter machines under about 7,000 lb also fit the car hauler.' }
+  ];
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function chips(){ return '<div class="pk-chips" role="group" aria-label="What are you hauling?">' + LOADS.map(function(l){ return '<button type="button" class="pk-chip" data-load="'+l.id+'" aria-pressed="false">'+esc(l.label)+'</button>'; }).join('') + '</div>'; }
+  function row(k){ var t=T[k]; return '<div class="pk-row"><img src="'+t.thumb+'" alt="'+esc(t.name)+'" loading="lazy" decoding="async">'
+    + '<div><div class="pk-label">'+esc(t.label)+'</div><div class="pk-name">'+esc(t.name)+'</div><div class="pk-row-specs">'+t.specs.map(function(s){return esc(s[0])+' <b>'+esc(s[1])+'</b>';}).join(' · ')+'</div></div>'
+    + '<div class="pk-row-side"><div class="pk-price">$'+t.day+'<span>/day</span></div><div class="pk-links"><a class="pk-more" href="'+t.url+'">Details</a><a class="pk-book" href="'+t.book+'" target="_blank" rel="noopener">Book</a></div></div></div>'; }
+
+  function build(el){
+    el.innerHTML = chips() + '<p class="pk-tip" aria-live="polite"></p><div class="pk-rows"></div>';
+    var tip = el.querySelector('.pk-tip'), rows = el.querySelector('.pk-rows');
+    function pick(id){
+      var load = null; LOADS.forEach(function(l){ if (l.id===id) load=l; });
+      if (!load) return;
+      el.querySelectorAll('.pk-chip').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-load')===id)); });
+      tip.innerHTML = load.tip;
+      rows.innerHTML = load.fit.map(row).join('');
+    }
+    el.addEventListener('click', function(e){
+      var c = e.target.closest('.pk-chip');
+      if (c) pick(c.getAttribute('data-load'));
+    });
+    pick('move');
+  }
+  document.querySelectorAll('.pk[data-pk]').forEach(build);
+})();
+</script>
 </body>
 </html>
