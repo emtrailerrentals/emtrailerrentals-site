@@ -240,6 +240,10 @@
   .pk-type { font-size: 12px; padding: 8px 11px; }
 }
 @media (prefers-reduced-motion: reduce) { .pk-card, .pk-chip { transition: none; } .pk.has-pick .pk-card.is-match, .pk-chip:hover { transform: none; } }
+.pk-band .pk-chips, .pk[data-pk="fleet"] .pk-chips, .pk[data-pk="fleet"] .pk-types { justify-content: center; }
+.pk[data-pk="fleet"] .pk-ask, .pk[data-pk="fleet"] > .pk-tip, .pk-band .pk-all-wrap { text-align: center; }
+.pk[data-pk="fleet"] > .pk-tip { max-width: 680px; margin-left: auto; margin-right: auto; }
+.pk-all-wrap { text-align: center; }
 
 .pv-a,.pv-b,.pv-c{display:none}
 .pv-mode-a .pv-a,.pv-mode-b .pv-b,.pv-mode-c .pv-c{display:block}
@@ -1115,7 +1119,7 @@ body{padding-bottom:84px}
     } else {
       el.innerHTML = (v==='hero' ? '<p class="pk-ask">What are you hauling?</p>' : '') + chips()
         + '<p class="pk-tip" aria-live="polite"'+(v==='hero'?' hidden':'')+'>'+hint+'</p><div class="pk-rows"></div>'
-        + (v==='band' ? '<a class="pk-all" href="#trailers">See all six trailers ↓</a>' : '');
+        + (v==='band' ? '<div class="pk-all-wrap"><a class="pk-all" href="#trailers">See all six trailers ↓</a></div>' : '');
     }
     var tip = el.querySelector('.pk-tip'), rows = el.querySelector('.pk-rows');
     function pick(id){
