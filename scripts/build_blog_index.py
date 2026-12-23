@@ -88,7 +88,7 @@ def build(posts):
         <a href="https://emtrailerrentals.hqrent.com/" target="_blank" rel="noopener" class="btn-cta-primary">Book Now</a>
       </div>
 ''')
-    out.append('      <p class="blog-empty" hidden>No posts on that topic yet.</p>\n    </div>\n  </div>\n</main>\n')
+    out.append('      <p class="blog-empty" hidden>No posts on that topic yet.</p>\n    </div>\n    <div class="blog-more-wrap"><button type="button" class="blog-more" hidden>More posts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>\n  </div>\n</main>\n')
     out.append('''<script>
 (function () {
   var cards = [].slice.call(document.querySelectorAll('.blog-card'));
@@ -104,15 +104,29 @@ def build(posts):
       c.querySelector('.blog-media').appendChild(r);
     }
   });
+  // "More posts": show 9 cards at a time (all posts stay in the page for Google)
+  var PAGE = 9, limit = PAGE, more = document.querySelector('.blog-more');
+  function showAll() {
+    cards.forEach(function (c, i) { c.hidden = i >= limit; });
+    if (more) more.hidden = limit >= cards.length;
+  }
+  showAll();
+  if (more) more.addEventListener('click', function () {
+    var first = limit; limit += PAGE; showAll();
+    if (cards[first]) { cards[first].classList.add('is-in'); cards[first].focus({ preventScroll: true }); }
+  });
   // topic filter
   document.querySelectorAll('.blog-filter button').forEach(function (b) {
     b.addEventListener('click', function () {
       var f = b.getAttribute('data-filter'), shown = 0;
       document.querySelectorAll('.blog-filter button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      cards.forEach(function (c) {
-        var on = f === 'all' || c.getAttribute('data-tag') === f;
-        c.hidden = !on; if (on) { shown++; c.classList.add('is-in'); }
-      });
+      if (f === 'all') { showAll(); shown = 1; } else {
+        if (more) more.hidden = true;
+        cards.forEach(function (c) {
+          var on = c.getAttribute('data-tag') === f;
+          c.hidden = !on; if (on) { shown++; c.classList.add('is-in'); }
+        });
+      }
       var featOn = f === 'all' || featured.getAttribute('data-tag') === f;
       featured.style.display = featOn ? '' : 'none';
       if (strip) strip.hidden = f !== 'all';
