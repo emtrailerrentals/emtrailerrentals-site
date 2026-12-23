@@ -999,16 +999,16 @@ body{padding-bottom:70px}@media(max-width:640px){body{padding-bottom:100px}}</st
   var LOADS = [
     { id:'move',    label:'Furniture or a move',      fit:['enclosed','enclosed20','utility'],
       tip:'<strong>Go enclosed to keep it dry and locked.</strong> The 24ft trailer holds a full household move, and the 20ft enclosed car hauler works as a moving trailer too. For a few big pieces on a dry day, the open utility trailer is the lowest-cost pick.' },
-    { id:'vehicle', label:'A car or truck',           fit:['carhauler','enclosed20'],
-      tip:'<strong>The 22ft car hauler</strong> takes full-size trucks, SUVs and classic cars on drive-over fenders and slide-out ramps. To keep it out of the weather and out of sight, take the 20ft enclosed car hauler.' },
+    { id:'vehicle', label:'A car or truck',           fit:['carhauler','equipment','enclosed20','enclosed'],
+      tip:'<strong>The 22ft car hauler and the 14k equipment trailer</strong> take cars and trucks on an open deck with slide-out ramps. To keep it out of the weather and out of sight, take the 20ft enclosed car hauler or the 24ft enclosed trailer.' },
     { id:'junk',    label:'Demo debris or junk',      fit:['dump'],
       tip:'<strong>The 14k dump trailer</strong> carries 9,800 lb and tips it out at the dump, so there is no shoveling. Concrete chunks and large rocks are fine if you load them by hand. Dropping them in with a skid steer or excavator damages the floor.' },
     { id:'yard',    label:'Gravel, mulch or brush',   fit:['dump','utility'],
       tip:'<strong>Dirt, gravel and rock get heavy fast,</strong> so take the dump trailer and let it unload itself. For mulch, plants or sod, the open utility trailer (1,945 lb payload) is the lower-cost pick.' },
-    { id:'atv',     label:'An ATV or side-by-side',   fit:['utility','carhauler'],
-      tip:'<strong>The utility trailer\u2019s ramp</strong> fits most ATVs, dirt bikes and side-by-sides under 60 inches wide. For a wider UTV or more than one machine, take the 22ft car hauler.' },
-    { id:'machine', label:'A skid steer or tractor',  fit:['equipment','carhauler'],
-      tip:'<strong>Skid steers, mini excavators and compact tractors</strong> go on the 14k equipment trailer: 10,200 lb payload, dovetail ramps and a winch. Plan on a 3/4-ton truck with a brake controller. Lighter machines under about 7,000 lb also fit the car hauler.' }
+    { id:'atv',     label:'An ATV or side-by-side',   fit:['utility','carhauler','enclosed','enclosed20'],
+      tip:'<strong>The utility trailer\u2019s ramp</strong> fits most ATVs, dirt bikes and side-by-sides under 60 inches wide. For a wider UTV or more than one machine, take the 22ft car hauler. To keep them out of the weather, take the 24ft enclosed trailer or the 20ft enclosed car hauler.' },
+    { id:'machine', label:'A skid steer or tractor',  fit:['equipment','carhauler','dump'],
+      tip:'<strong>Skid steers, mini excavators and compact tractors</strong> go on the 14k equipment trailer: 10,200 lb payload, dovetail ramps and a winch. Plan on a 3/4-ton truck with a brake controller. The car hauler and the dump trailer also work for lighter machines.' }
   ];
   var KEYS = ['utility','enclosed','dump','carhauler','enclosed20','equipment']; // card order in the fleet grid
   var mount = document.querySelector('.pk-hl');
