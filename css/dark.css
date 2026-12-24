@@ -142,10 +142,7 @@ html:root .pk-tip { color: #bbc2cb; }
 html:root .pk-tip.is-set { color: #c5ccd8; background: #332c15; border: 1px solid rgba(232,185,35,.32); }
 html:root .pk-tip strong { color: #ffffff; }
 html:root .pk-clear { color: #ffffff; }
-html:root .hs-dots button::before { background: #142538; }
-html:root .tc-dots i { background: #142538; }
 html:root .tc-dots i.is-on { background: #142538; }
-html:root .tc-nav { background: #142538; color: #ffffff; }
 html:root .tc-more .rate-bar { border-top: 1px solid #263b55; }
 html:root .tc-details { border: 1.5px solid #263b55; color: #ffffff; }
 @media (max-width: 640px) {
@@ -279,3 +276,7 @@ html:root #chat-inputbar { background: var(--dk-card); border-color: var(--dk-li
 /* Gold buttons keep navy text everywhere */
 html:root .article-body .cta-banner a.btn-cta-primary, html:root .article-body .article-cta-box a.btn-cta-primary,
 html:root a.btn-cta-primary, html:root a.btn-book, html:root a.btn-hero-primary, html:root .header-cta { color: var(--navy); }
+
+/* Photo dots stay white so they show on the pictures */
+html:root .tc-dots i { background: rgba(255,255,255,.55); }
+html:root .tc-dots i.is-on { background: #fff; }
