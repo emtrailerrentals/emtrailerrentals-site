@@ -106,3 +106,17 @@
   .tc-more[open] > summary::after { content: " ▴"; }
 }
 @media (prefers-reduced-motion: reduce) { .hs-slide, .fleet-tile, .tc-nav { transition: none; } .fleet-tile:hover { transform: none; } }
+
+/* Trailer cards: boxed size, capacity and rates (style E2, Dec 24 2026) */
+.tc-specs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin: 2px 0 8px; }
+.tc-spec { display: flex; align-items: center; gap: 9px; background: #eef2f7; border-radius: 10px; padding: 9px 10px; }
+.tc-spec svg { width: 24px; height: 24px; flex: none; color: var(--gold-ink); }
+.tc-spec-lbl { display: block; font-size: 12px; font-weight: 700; color: var(--gray-600); line-height: 1.2; }
+.tc-spec-val { display: block; font-family: var(--display); font-weight: 800; font-size: 25px; line-height: 1.05; color: var(--navy); white-space: nowrap; }
+.tc-spec-val small { font-size: 16px; }
+.tc .tc-rates { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; background: none; padding: 0; border: 0; margin: 0 0 12px; }
+.tc .tc-rates .rate-item { align-items: center; background: #eef2f7; border-radius: 10px; padding: 8px 6px 9px; }
+.tc .tc-rates .rate-lbl { font-size: 12px; font-weight: 700; color: var(--gray-600); text-transform: none; letter-spacing: 0; line-height: 1.2; }
+.tc .tc-rates .rate-val { font-family: var(--display); font-weight: 800; font-size: 24px; line-height: 1.05; color: var(--navy); }
+.tc .tc-rates .is-day .rate-val { font-size: 30px; }
+.tc-more .feature-list { margin-top: 0; }
