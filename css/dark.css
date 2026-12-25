@@ -228,7 +228,7 @@ html:root .pk-chip[aria-pressed="true"] { background: var(--orange); border-colo
 html:root .pk-clear { color: #fff; }
 html:root .pk-tip { color: var(--dk-ink-2); }
 html:root .pk-tip.is-set { background: #1b2530; color: var(--dk-ink); }
-html:root .card-grid-3.pk-on .trailer-card-full { opacity: .35; }
+html:root .card-grid-3.pk-on .trailer-card-full:not(.is-match) { opacity: .35; }
 
 /* Compare table */
 html:root .spec-toggle, html:root .spec-table { background: var(--dk-card); border-color: var(--dk-line); }
