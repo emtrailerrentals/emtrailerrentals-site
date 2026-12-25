@@ -120,3 +120,10 @@
 .tc .tc-rates .rate-val { font-family: var(--display); font-weight: 800; font-size: 24px; line-height: 1.05; color: var(--navy); }
 .tc .tc-rates .is-day .rate-val { font-size: 30px; }
 .tc-more .feature-list { margin-top: 0; }
+
+/* Trailer cards: Day, Week and Month in one bar, label beside each price (style C, Dec 25 2026) */
+.tc .tc-rates { gap: 0; background: #eef2f7; border-radius: 10px; overflow: hidden; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tc .tc-rates .rate-item { background: none; border-radius: 0; padding: 8px 4px; flex-direction: row; justify-content: center; align-items: baseline; gap: 5px; }
+.tc .tc-rates .rate-item + .rate-item { border-left: 1px solid #d5dde8; }
+.tc .tc-rates .rate-lbl { font-size: 12px; }
+.tc .tc-rates .rate-val, .tc .tc-rates .is-day .rate-val { font-size: 21px; }

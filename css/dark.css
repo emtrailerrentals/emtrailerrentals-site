@@ -155,6 +155,8 @@ html:root .tc-spec-val { color: #ffffff; }
 html:root .tc .tc-rates .rate-item { background-color: #172231; }
 html:root .tc .tc-rates .rate-lbl { color: #bbc2cb; }
 html:root .tc .tc-rates .rate-val { color: #ffffff; }
+html:root .tc .tc-rates { background-color: #172231; }
+html:root .tc .tc-rates .rate-item + .rate-item { border-left-color: #263b55; }
 
 /* Part 2: hand-tuned */
 html:root {
@@ -281,5 +283,8 @@ html:root .tc-dots i { background: rgba(255,255,255,.55); }
 html:root .tc-dots i.is-on { background: #fff; }
 
 /* Rate boxes sit straight on the card, with no darker strip behind them */
-html:root .tc .tc-rates, html:root .tc-more .rate-bar { background: none; }
-html:root .tc .tc-rates { border: 0; }
+html:root .tc-more .rate-bar { background: none; }
+/* Price row (style C): one bar, thin lines between Day, Week and Month */
+html:root .tc .tc-rates { background: #1c3049; border: 0; }
+html:root .tc .tc-rates .rate-item { background: none; }
+html:root .tc .tc-rates .rate-item + .rate-item { border-left-color: #2f4766; }
