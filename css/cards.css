@@ -1,0 +1,93 @@
+/* Trailer fleet cards, shared by the county and city pages.
+   Extracted from css/home.css (which stays the homepage's own copy) so the
+   cards match it exactly. The only change is scoping: the homepage nests the
+   grid under body.home-v2 #trailers, while these pages mark the fleet grid
+   itself with class="tc-grid", leaving any other card-grid-3 on the page
+   untouched. Dark mode needs nothing here -- css/dark.css already styles
+   these classes and is already loaded site-wide. */
+
+/* The condensed display face the card headlines, spec values and prices use.
+   It and the --display token are declared in css/home.css under .home-v2, which
+   only the homepage loads, so they are repeated here for the pages that load this
+   file instead. Scoped to the cards so no other heading on those pages changes. */
+@font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 800; font-display: swap; src: url('../fonts/barlow-condensed-800.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Barlow Condensed Fallback'; src: local('Arial Narrow'), local('Arial'); size-adjust: 84%; ascent-override: 100%; }
+.tc-grid, .tc { --display: 'Barlow Condensed', 'Barlow Condensed Fallback', 'Arial Narrow', sans-serif; }
+
+/* Three cards need more room than the 960px body container for the
+   Day/Week/Month bar. The homepage gets it by widening its whole section
+   container, but the 15 area pages keep the fleet grid, the FAQ and the area
+   chips in ONE container, so widening that would stretch all three. Instead the
+   grid and the picker break out of the container on their own, to exactly the
+   content width the homepage container gives them (min(1200px,100vw) - 40px).
+   That makes one recipe that works on every page regardless of its structure. */
+.tc-grid, .pk-hl { width: calc(min(1200px, 100vw) - 40px); margin-left: calc((100% - (min(1200px, 100vw) - 40px)) / 2); margin-right: 0; }
+.tc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+.tc { scroll-margin-top: 90px; }
+.tc-pics { position: relative; }
+.tc-rail { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; aspect-ratio: 4 / 3; }
+.tc-rail::-webkit-scrollbar { display: none; }
+.tc-rail img, .tc-rail .trailer-card-img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; display: block; }
+.tc-rail img[data-src] { display: none; }
+.tc-pics::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 58%; background: linear-gradient(transparent, rgba(10,22,38,.88)); pointer-events: none; }
+.tc-title { position: absolute; left: 18px; right: 18px; bottom: 16px; z-index: 1; pointer-events: none; }
+.tc .trailer-card-name { font-family: var(--display); font-size: 27px; line-height: 1.05; color: white; }
+.tc-best { font-size: 13.5px; font-weight: 600; color: #dbe4f0; margin-top: 4px; line-height: 1.35; }
+.tc-price { position: absolute; top: 14px; right: 14px; z-index: 1; background: var(--orange); color: var(--navy); font-weight: 800; border-radius: 999px; padding: 5px 12px; font-size: 15px; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.tc-price span { font-weight: 600; font-size: 12px; }
+.tc-dots { position: absolute; top: 20px; left: 16px; z-index: 1; display: flex; gap: 5px; }
+.tc-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.55); box-shadow: 0 0 3px rgba(0,0,0,.55); }
+.tc-dots i.is-on { background: white; }
+.tc-nav { position: absolute; top: 42%; z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: var(--navy); font-size: 22px; font-weight: 800; line-height: 1; cursor: pointer; opacity: 0; transition: opacity .15s; }
+.tc-prev { left: 10px; }
+.tc-next { right: 10px; }
+.tc-pics:hover .tc-nav, .tc-nav:focus-visible { opacity: 1; }
+.tc-rail:focus-visible, .tc-nav:focus-visible, .tc-details:focus-visible, .tc-more > summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.tc .trailer-card-body { padding: 14px 18px 18px; }
+.tc-more { flex: 1; display: flex; flex-direction: column; }
+.tc-more > summary { display: none; }
+.tc-more .feature-list { margin-bottom: 12px; }
+.tc-more .rate-bar { background: none; padding: 10px 0 2px; border-bottom: 0; border-top: 1px solid var(--gray-100); margin-bottom: 14px; }
+.tc-acts { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 8px; margin-top: auto; }
+.tc-acts .btn-book { margin: 0; padding-left: 10px; padding-right: 10px; white-space: nowrap; }
+.tc-details { display: flex; align-items: center; justify-content: center; border: 1.5px solid var(--gray-200); border-radius: var(--radius); color: var(--navy); font-weight: 800; text-decoration: none; font-size: 15px; }
+.tc-details:hover { border-color: var(--orange); }
+.tc-specs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin: 2px 0 8px; }
+.tc-spec { display: flex; align-items: center; gap: 9px; background: #eef2f7; border-radius: 10px; padding: 9px 10px; }
+.tc-spec svg { width: 24px; height: 24px; flex: none; color: var(--gold-ink); }
+.tc-spec-lbl { display: block; font-size: 12px; font-weight: 700; color: var(--gray-600); line-height: 1.2; }
+.tc-spec-val { display: block; font-family: var(--display); font-weight: 800; font-size: 25px; line-height: 1.05; color: var(--navy); white-space: nowrap; }
+.tc-spec-val small { font-size: 16px; }
+.tc .tc-rates { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; background: none; padding: 0; border: 0; margin: 0 0 12px; }
+.tc .tc-rates .rate-item { align-items: center; background: #eef2f7; border-radius: 10px; padding: 8px 6px 9px; }
+.tc .tc-rates .rate-lbl { font-size: 12px; font-weight: 700; color: var(--gray-600); text-transform: none; letter-spacing: 0; line-height: 1.2; }
+.tc .tc-rates .rate-val { font-family: var(--display); font-weight: 800; font-size: 24px; line-height: 1.05; color: var(--navy); }
+.tc .tc-rates .is-day .rate-val { font-size: 30px; }
+.tc-more .feature-list { margin-top: 0; }
+.tc .tc-rates { gap: 0; background: #eef2f7; border-radius: 10px; overflow: hidden; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tc .tc-rates .rate-item { background: none; border-radius: 0; padding: 8px 4px; flex-direction: row; justify-content: center; align-items: baseline; gap: 5px; }
+.tc .tc-rates .rate-item + .rate-item { border-left: 1px solid #d5dde8; }
+.tc .tc-rates .rate-lbl { font-size: 12px; }
+.tc .tc-rates .rate-val, .tc .tc-rates .is-day .rate-val { font-size: 21px; }
+
+@media (hover: none) {
+  .tc-nav { opacity: 1; }
+}
+
+@media (max-width: 1000px) {
+  .tc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .tc-grid { grid-template-columns: 1fr; gap: 18px; }
+  .tc-rail { aspect-ratio: 16 / 10; }
+  .tc-nav { opacity: 1; width: 34px; height: 34px; font-size: 20px; }
+  .tc-more > summary { display: block; cursor: pointer; font-weight: 700; color: var(--navy); font-size: 15px; padding: 2px 0 10px; list-style: none; }
+  .tc-more > summary::-webkit-details-marker { display: none; }
+  .tc-more > summary::after { content: " ▾"; }
+  .tc-more[open] > summary::after { content: " ▴"; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tc-nav { transition: none; }
+}
