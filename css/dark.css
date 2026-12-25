@@ -2,73 +2,73 @@
    applies when the visitor's phone or computer is set to dark. Light visitors never use it.
    Part 1 is generated from style.css + home.css (light colors mapped to the dark palette);
    part 2 is hand-tuned. Regenerate part 1 if style.css colors change. */
-html:root body { background: #0f1d2e; color: #ffffff; }
+html:root body { background-color: #0f1d2e; color: #ffffff; }
 html:root .section-title { color: #ffffff; }
 html:root .section-sub { color: #bbc2cb; }
-html:root .divider { background: #1c3049; }
-html:root .trailer-card-full { background: #142538; border: 1px solid #263b55; }
-html:root .rate-bar { background: #0f1d2e; border-bottom: 1px solid #263b55; }
+html:root .divider { background-color: #1c3049; }
+html:root .trailer-card-full { background-color: #142538; border-color: #263b55; }
+html:root .rate-bar { background-color: #0f1d2e; border-bottom-color: #263b55; }
 html:root .rate-lbl { color: #89919f; }
 html:root .rate-val { color: #ffffff; }
-html:root .feature-list li { color: #bbc2cb; border-bottom: 1px solid #263b55; }
+html:root .feature-list li { color: #bbc2cb; border-bottom-color: #263b55; }
 html:root .feature-list li::before { color: #66ea97; }
-html:root .why-card { background: #142538; border: 1px solid #263b55; }
-html:root .ic-blue { background: #152233; }
+html:root .why-card { background-color: #142538; border-color: #263b55; }
+html:root .ic-blue { background-color: #152233; }
 html:root .ic-blue svg { color: #608df0; }
-html:root .ic-orange { background: #332c15; }
+html:root .ic-orange { background-color: #332c15; }
 html:root .ic-orange svg { color: #f4d45c; }
-html:root .ic-green { background: #15331f; }
+html:root .ic-green { background-color: #15331f; }
 html:root .ic-green svg { color: #66ea97; }
-html:root .ic-navy { background: #152733; }
+html:root .ic-navy { background-color: #152733; }
 html:root .ic-navy svg { color: #ffffff; }
 html:root .why-title { color: #ffffff; }
 html:root .why-desc { color: #bbc2cb; }
-html:root .faq-item { background: #142538; border: 1px solid #263b55; }
+html:root .faq-item { background-color: #142538; border-color: #263b55; }
 html:root .faq-q { color: #ffffff; }
 html:root .faq-a { color: #bbc2cb; }
 html:root .faq-a a { color: #608df0; }
 html:root .faq-item summary { color: #ffffff; }
 html:root .faq-item summary + p { color: #bbc2cb; }
-html:root details.faq-item > summary:hover { background: #0f1d2e; }
+html:root details.faq-item > summary:hover { background-color: #0f1d2e; }
 html:root details.faq-item > summary + p a { color: #608df0; }
-html:root .spec-toggle { background: #142538; border: 1px solid #263b55; }
+html:root .spec-toggle { background-color: #142538; border-color: #263b55; }
 html:root .spec-toggle > summary { color: #ffffff; }
-html:root .spec-toggle > summary:hover { background: #0f1d2e; }
-html:root .spec-toggle .table-wrap { border-top: 1px solid #263b55; }
+html:root .spec-toggle > summary:hover { background-color: #0f1d2e; }
+html:root .spec-toggle .table-wrap { border-top-color: #263b55; }
 @media (max-width: 700px) {
-  html:root .spec-toggle .spec-table tbody tr { border: 1px solid #263b55; }
-  html:root .spec-toggle .spec-table tbody tr td { border-bottom: 1px solid #263b55; background: #142538; }
+  html:root .spec-toggle .spec-table tbody tr { border-color: #263b55; }
+  html:root .spec-toggle .spec-table tbody tr td { border-bottom-color: #263b55; background-color: #142538; }
   html:root .spec-toggle .spec-table tbody td::before { color: #bbc2cb; }
 }
-html:root .area-chip { background: #142538; border: 1.5px solid #263b55; color: #c5ccd8; }
+html:root .area-chip { background-color: #142538; border-color: #263b55; color: #c5ccd8; }
 html:root .area-chip:hover { color: #f4d45c; }
 html:root .area-chip svg { color: #f4d45c; }
 html:root .breadcrumb { color: #89919f; }
 html:root .breadcrumb a { color: #608df0; }
-html:root .reviews-strip { background: #332c15; border-top: 1px solid rgba(232,185,35,.32); border-bottom: 1px solid rgba(232,185,35,.32); }
+html:root .reviews-strip { background-color: #332c15; border-top-color: rgba(232,185,35,.32); border-bottom-color: rgba(232,185,35,.32); }
 html:root .reviews-header-title { color: #ffffff; }
 html:root .reviews-overall-stars { color: #f6bc5a; }
 html:root .reviews-overall-score { color: #ffffff; }
 html:root .reviews-overall-count { color: #bbc2cb; }
-html:root .btn-review { background: #142538; border: 1px solid rgba(232,185,35,.32); color: #ffffff; }
+html:root .btn-review { background-color: #142538; border-color: rgba(232,185,35,.32); color: #ffffff; }
 html:root .btn-review::before { color: #f6bc5a; }
-html:root .btn-review:hover { background: #332c15; color: #ffffff; }
-html:root .review-card { background: #142538; border: 1px solid rgba(232,185,35,.32); }
+html:root .btn-review:hover { background-color: #332c15; color: #ffffff; }
+html:root .review-card { background-color: #142538; border-color: rgba(232,185,35,.32); }
 html:root .review-more { color: #608df0; }
-html:root .btn-load-more { background: #142538; border: 1px solid rgba(232,185,35,.32); color: #ffffff; }
-html:root .btn-load-more:hover { background: #332c15; }
-html:root .btn-load-less { border: 1px solid rgba(232,185,35,.32); color: #bbc2cb; }
-html:root .btn-load-less:hover { background: #142538; color: #ffffff; }
+html:root .btn-load-more { background-color: #142538; border-color: rgba(232,185,35,.32); color: #ffffff; }
+html:root .btn-load-more:hover { background-color: #332c15; }
+html:root .btn-load-less { border-color: rgba(232,185,35,.32); color: #bbc2cb; }
+html:root .btn-load-less:hover { background-color: #142538; color: #ffffff; }
 html:root .review-stars { color: #f6bc5a; }
 html:root .review-text { color: #c5ccd8; }
 html:root .review-author { color: #ffffff; }
 html:root .review-location { color: #89919f; }
-html:root .blog-card { background: #142538; border: 1px solid #263b55; }
-html:root .blog-card-tag { background: #152233; color: #608df0; }
+html:root .blog-card { background-color: #142538; border-color: #263b55; }
+html:root .blog-card-tag { background-color: #152233; color: #608df0; }
 html:root .blog-card-title { color: #ffffff; }
 html:root .blog-card-excerpt { color: #bbc2cb; }
-html:root .blog-card-meta { border-top: 1px solid #263b55; color: #89919f; }
-html:root .article-tag { background: #152233; color: #608df0; }
+html:root .blog-card-meta { border-top-color: #263b55; color: #89919f; }
+html:root .article-tag { background-color: #152233; color: #608df0; }
 html:root .article-title { color: #ffffff; }
 html:root .article-meta { color: #89919f; }
 html:root .article-body h2 { color: #ffffff; }
@@ -80,79 +80,79 @@ html:root .article-body strong { color: #ffffff; }
 html:root .article-body .cta-banner a.btn-cta-primary { color: #ffffff; }
 html:root .article-lead { color: #c5ccd8; }
 html:root .article-list { color: #c5ccd8; }
-html:root .article-tip { background: #152233; color: #ffffff; }
+html:root .article-tip { background-color: #152233; color: #ffffff; }
 html:root .article-body .article-cta-box a.btn-cta-primary { color: #ffffff; }
-html:root .sidebar-card { background: #142538; border: 1px solid #263b55; }
+html:root .sidebar-card { background-color: #142538; border-color: #263b55; }
 html:root .sidebar-card-title { color: #89919f; }
-html:root .sidebar-trailer-link { border-bottom: 1px solid #263b55; }
+html:root .sidebar-trailer-link { border-bottom-color: #263b55; }
 html:root .sidebar-trailer-name { color: #ffffff; }
 html:root .sidebar-trailer-price { color: #f4d45c; }
-html:root .sidebar-area-link { color: #608df0; border-bottom: 1px solid #263b55; }
+html:root .sidebar-area-link { color: #608df0; border-bottom-color: #263b55; }
 html:root .sidebar-area-link:hover { color: #ffffff; }
-html:root .info-box { background: #142538; border: 1px solid #263b55; }
+html:root .info-box { background-color: #142538; border-color: #263b55; }
 html:root .info-box h3 { color: #ffffff; }
-html:root .load-rules { background: #332c15; border: 1px solid rgba(232,185,35,.32); }
+html:root .load-rules { background-color: #332c15; border-color: rgba(232,185,35,.32); border-left-color: #E8B923; }
 html:root .load-rules h3 { color: #ffffff; }
 html:root .load-rules li { color: #c5ccd8; }
 html:root .load-rules strong { color: #ffffff; }
-html:root .info-row { border-bottom: 1px solid #263b55; }
+html:root .info-row { border-bottom-color: #263b55; }
 html:root .info-row-label { color: #bbc2cb; }
 html:root .info-row-value { color: #ffffff; }
 html:root .footer-logo-sub { color: #aaafb8; }
 html:root .footer-col-title { color: #89919f; }
 html:root .footer-col a { color: #89919f; }
 html:root .footer-bottom { color: #aaafb8; }
-html:root .spec-table { background: #142538; border: 1px solid #263b55; }
+html:root .spec-table { background-color: #142538; border-color: #263b55; }
 html:root .spec-table caption { color: #bbc2cb; }
-html:root .spec-table th, html:root .spec-table td { border-bottom: 1px solid #263b55; }
-html:root .spec-table tbody th { color: #ffffff; background: #0f1d2e; }
-html:root .spec-table tbody tr:nth-child(even) td { background: #0f1d2e; }
+html:root .spec-table th, html:root .spec-table td { border-bottom-color: #263b55; }
+html:root .spec-table tbody th { color: #ffffff; background-color: #0f1d2e; }
+html:root .spec-table tbody tr:nth-child(even) td { background-color: #0f1d2e; }
 html:root .spec-table .price-cell { color: #f4d45c; }
-html:root .nav-dropdown-menu { background: #142538; }
+html:root .nav-dropdown-menu { background-color: #142538; }
 html:root .nav-dropdown-menu a { color: #ffffff; }
 html:root .nav-dropdown-menu a span { color: #bbc2cb; }
-html:root .nav-dropdown-menu a:hover, html:root .nav-dropdown-menu a:focus-visible { background: #0f1d2e; color: #ffffff; }
+html:root .nav-dropdown-menu a:hover, html:root .nav-dropdown-menu a:focus-visible { background-color: #0f1d2e; color: #ffffff; }
 html:root .nav-dropdown-menu a.active strong { color: #f5885c; }
-html:root .nav-dropdown-all { border-top: 1px solid #263b55; color: #f5885c !important; }
-html:root .rating-bar { background: #142538; border-bottom: 1px solid #263b55; }
+html:root .nav-dropdown-all { border-top-color: #263b55; color: #f5885c !important; }
+html:root .rating-bar { background-color: #142538; border-bottom-color: #263b55; }
 html:root .rating-bar-stars { color: #f6bc5a; }
 html:root .rating-bar-score { color: #ffffff; }
 html:root .rating-bar-count { color: #bbc2cb; }
 html:root .rating-bar-link { color: #608df0; }
-html:root .rating-quote { background: #0f1d2e; border: 1px solid #263b55; }
+html:root .rating-quote { background-color: #0f1d2e; border-color: #263b55; }
 html:root .rating-quote p { color: #c5ccd8; }
 html:root .rating-quote cite { color: #ffffff; }
 html:root .rating-quote cite span { color: #bbc2cb; }
-html:root .blog-featured { background: #142538; }
+html:root .blog-featured { background-color: #142538; }
 html:root .blog-featured h2 { color: #ffffff; }
 html:root .blog-featured p { color: #bbc2cb; }
-html:root .blog-filter button { color: #ffffff; background: #142538; border: 1.5px solid #263b55; }
-html:root .blog-card { background: #142538; }
+html:root .blog-filter button { color: #ffffff; background-color: #142538; border-color: #263b55; }
+html:root .blog-card { background-color: #142538; border-top-color: #E8B923; }
 html:root .blog-card h3 { color: #ffffff; }
 html:root .blog-card p { color: #bbc2cb; }
-html:root .blog-tag { color: #f4d45c; background: #332c15; border: 1px solid rgba(232,185,35,.32); }
-html:root .blog-meta { border-top: 1px solid #263b55; color: #bbc2cb; }
+html:root .blog-tag { color: #f4d45c; background-color: #332c15; border-color: rgba(232,185,35,.32); }
+html:root .blog-meta { border-top-color: #263b55; color: #bbc2cb; }
 html:root .blog-meta svg { color: #f4d45c; }
 html:root .blog-meta .dot { color: #89919f; }
 html:root .blog-readmore { color: #f4d45c; }
 html:root .blog-empty { color: #bbc2cb; }
 html:root .pk-hl .pk-ask { color: #f4d45c; }
-html:root .pk-chip { color: #ffffff; background: #142538; border: 1.5px solid #263b55; }
+html:root .pk-chip { color: #ffffff; background-color: #142538; border-color: #263b55; }
 html:root .pk-tip { color: #bbc2cb; }
-html:root .pk-tip.is-set { color: #c5ccd8; background: #332c15; border: 1px solid rgba(232,185,35,.32); }
+html:root .pk-tip.is-set { color: #c5ccd8; background-color: #332c15; border-color: rgba(232,185,35,.32); }
 html:root .pk-tip strong { color: #ffffff; }
 html:root .pk-clear { color: #ffffff; }
-html:root .tc-dots i.is-on { background: #142538; }
-html:root .tc-more .rate-bar { border-top: 1px solid #263b55; }
-html:root .tc-details { border: 1.5px solid #263b55; color: #ffffff; }
+html:root .tc-dots i.is-on { background-color: #142538; }
+html:root .tc-more .rate-bar { border-top-color: #263b55; }
+html:root .tc-details { border-color: #263b55; color: #ffffff; }
 @media (max-width: 640px) {
   html:root .tc-more > summary { color: #ffffff; }
 }
-html:root .tc-spec { background: #172231; }
+html:root .tc-spec { background-color: #172231; }
 html:root .tc-spec svg { color: #f4d45c; }
 html:root .tc-spec-lbl { color: #bbc2cb; }
 html:root .tc-spec-val { color: #ffffff; }
-html:root .tc .tc-rates .rate-item { background: #172231; }
+html:root .tc .tc-rates .rate-item { background-color: #172231; }
 html:root .tc .tc-rates .rate-lbl { color: #bbc2cb; }
 html:root .tc .tc-rates .rate-val { color: #ffffff; }
 
@@ -237,8 +237,7 @@ html:root .spec-table th, html:root .spec-table td { border-color: var(--dk-line
 html:root .spec-table thead th { background: #1a2f4a; color: #fff; }
 html:root .spec-table tbody th { background: #172a40; color: #fff; }
 html:root .spec-table tbody tr:nth-child(even) td { background: #16293e; }
-html:root .spec-toggle .spec-table tbody tr td { background: var(--dk-card); }
-html:root .spec-toggle .spec-table tbody tr { border-color: var(--dk-line); }
+@media (max-width: 700px) { html:root .spec-toggle .spec-table tbody tr td { background: var(--dk-card); } html:root .spec-toggle .spec-table tbody tr { border-color: var(--dk-line); } }
 html:root .spec-table .price-cell { color: var(--orange-bright); }
 
 /* Reviews */
@@ -280,3 +279,7 @@ html:root a.btn-cta-primary, html:root a.btn-book, html:root a.btn-hero-primary,
 /* Photo dots stay white so they show on the pictures */
 html:root .tc-dots i { background: rgba(255,255,255,.55); }
 html:root .tc-dots i.is-on { background: #fff; }
+
+/* Rate boxes sit straight on the card, with no darker strip behind them */
+html:root .tc .tc-rates, html:root .tc-more .rate-bar { background: none; }
+html:root .tc .tc-rates { border: 0; }
