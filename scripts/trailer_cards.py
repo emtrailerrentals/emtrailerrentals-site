@@ -449,6 +449,31 @@ def render_ga4(data):
     return ",\n".join("    ['%s', '%s']" % (m, t["tracking"]["ga4_label"]) for m, t in rows)
 
 
+def render_mobile_menu(data):
+    """The phone menu, built as a JavaScript string in chat-widget.js.
+
+    This is the one that actually matters on a phone: .nav-links is display:none
+    below 1101px, so below that width the dropdown above does not exist and this
+    is the whole navigation. A trailer missing from here is invisible to every
+    phone visitor, which is most of them.
+    """
+    return "\n".join(
+        "      '<a href=\"%s\">%s \u2014 ${{%s_DAY}}/day</a>' +"
+        % (esc(t["page"]), t["short_name"], t["price_token"])
+        for t in ordered(data))
+
+
+def render_footer(data):
+    """The Trailers column in the footer, on 47 pages.
+
+    Emitted with no whitespace between the links, which is how the footer's
+    other columns are already written. .footer-col a is display:block, so the
+    whitespace between them was never doing anything.
+    """
+    return "".join('<a href="%s">%s Rental</a>' % (esc(t["page"]), t["short_name"])
+                   for t in ordered(data))
+
+
 def render_llms_prices(data):
     return "\n".join(
         "- %s \u2014 %s: ${{%s_DAY}}/day, ${{%s_WEEK}}/week, ${{%s_MONTH}}/month"
@@ -466,6 +491,8 @@ BLOCKS = {
     "{{TRAILER_NAV}}": lambda d, rel: render_nav(d, rel),
     "{{TRAILER_TILES}}": lambda d, rel: render_tiles(d),
     "{{TRAILER_HERO}}": lambda d, rel: render_hero(d),
+    "{{TRAILER_MOBILE_MENU}}": lambda d, rel: render_mobile_menu(d),
+    "{{TRAILER_FOOTER}}": lambda d, rel: render_footer(d),
     "{{TRAILER_BOOK_CONV}}": lambda d, rel: render_book_conv(d),
     "{{TRAILER_GA4}}": lambda d, rel: render_ga4(d),
     "{{TRAILER_LLMS_PRICES}}": lambda d, rel: render_llms_prices(d),
