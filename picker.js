@@ -1,8 +1,8 @@
 /* "I need to haul" trailer chooser, for any page with a fleet grid.
 
    The load list and its wording are lifted verbatim from the homepage's inline
-   copy in templates/index.html, which still runs there -- this file is not
-   loaded on the homepage, so nothing is bound twice.
+   copy that used to live in templates/index.html; the homepage now loads this
+   file instead, so there is one copy of this behaviour rather than two.
 
    Needs only an empty <div class="pk-hl"></div> placed just before the grid.
    All of its styling, light and dark, is already in css/style.css and

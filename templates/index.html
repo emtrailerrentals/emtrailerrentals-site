@@ -1094,73 +1094,8 @@ html:root [style="color:var(--gray-600);margin-bottom:20px;"] { color: #bbc2cb !
 
 <a href="https://emtrailerrentals.hqrent.com/" target="_blank" rel="noopener" class="sticky-mobile">Book a Trailer — Open 24/7</a>
 <script src="chat-widget.js"></script>
-<script>
-(function(){
-  // Lights up the homepage's own trailer cards for the load a renter picks.
-  var LOADS = [
-    { id:'move',    label:'Furniture or a move',      fit:['enclosed','enclosed20','utility'],
-      tip:'<strong>Go enclosed to keep it dry and locked.</strong> The 24ft trailer holds a full household move, and the 20ft enclosed car hauler works as a moving trailer too. For a few big pieces on a dry day, the open utility trailer is the lowest-cost pick.' },
-    { id:'vehicle', label:'A car or truck',           fit:['carhauler','equipment','enclosed20','enclosed'],
-      tip:'<strong>The 22ft car hauler and the 14k equipment trailer</strong> take cars and trucks on an open deck with slide-out ramps. To keep it out of the weather and out of sight, take the 20ft enclosed car hauler or the 24ft enclosed trailer.' },
-    { id:'junk',    label:'Demo debris or junk',      fit:['dump'],
-      tip:'<strong>The 14k dump trailer</strong> carries 9,800 lb and tips it out at the dump, so there is no shoveling. Concrete chunks and large rocks are fine if you load them by hand. Dropping them in with a skid steer or excavator damages the floor.' },
-    { id:'yard',    label:'Gravel, mulch or brush',   fit:['dump','utility'],
-      tip:'<strong>Dirt, gravel and rock get heavy fast,</strong> so take the dump trailer and let it unload itself. For mulch, plants or sod, the open utility trailer (1,945 lb payload) is the lower-cost pick.' },
-    { id:'atv',     label:'An ATV or side-by-side',   fit:['utility','carhauler','enclosed','enclosed20'],
-      tip:'<strong>The utility trailer\u2019s ramp</strong> fits most ATVs, dirt bikes and side-by-sides under 60 inches wide. For a wider UTV or more than one machine, take the 22ft car hauler. To keep them out of the weather, take the 24ft enclosed trailer or the 20ft enclosed car hauler.' },
-    { id:'machine', label:'A skid steer or tractor',  fit:['equipment','carhauler','dump'],
-      tip:'<strong>Skid steers, mini excavators and compact tractors</strong> go on the 14k equipment trailer: 10,200 lb payload, dovetail ramps and a winch. Plan on a 3/4-ton truck with a brake controller. The car hauler and the dump trailer also work for lighter machines.' }
-  ];
-  var KEYS = ['utility','enclosed','dump','carhauler','enclosed20','equipment']; // card order in the fleet grid
-  var mount = document.querySelector('.pk-hl');
-  var grid = document.querySelector('#trailers .card-grid-3');
-  if (!mount || !grid) return;
-  var cards = Array.prototype.slice.call(grid.querySelectorAll('.trailer-card-full'));
-  cards.forEach(function(c, i){ c.setAttribute('data-key', KEYS[i] || ''); });
-  var hint = 'Tap what you are hauling and the trailers that fit will light up.';
-  mount.innerHTML = '<p class="pk-ask">I need to haul…</p><div class="pk-chips" role="group" aria-label="What are you hauling?">'
-    + LOADS.map(function(l){ return '<button type="button" class="pk-chip" data-load="'+l.id+'" aria-pressed="false">'+l.label+'</button>'; }).join('')
-    + '</div><p class="pk-tip" aria-live="polite">'+hint+'</p>';
-  var tip = mount.querySelector('.pk-tip');
-  function pick(id){
-    var load = null; LOADS.forEach(function(l){ if (l.id===id) load=l; });
-    mount.querySelectorAll('.pk-chip').forEach(function(b){ b.setAttribute('aria-pressed', String(!!load && b.getAttribute('data-load')===id)); });
-    grid.classList.toggle('pk-on', !!load);
-    tip.classList.toggle('is-set', !!load);
-    tip.innerHTML = load ? load.tip + ' <button type="button" class="pk-clear">Show all trailers</button>' : hint;
-    cards.forEach(function(c){
-      var rank = load ? load.fit.indexOf(c.getAttribute('data-key')) : -1;
-      c.classList.toggle('is-match', rank > -1);
-      c.style.order = '';
-    });
-    // Move the cards in the page itself, not only on screen. CSS `order` slides
-    // them about visually but leaves the keyboard tabbing through the original
-    // sequence, so what the eye sees and what Tab follows drift apart. Cards that
-    // do not fit keep their own relative order behind the ones that do, and with
-    // nothing picked every card sorts back to where it started.
-    function seat(c){
-      var r = load ? load.fit.indexOf(c.getAttribute('data-key')) : -1;
-      return r > -1 ? r : 100 + cards.indexOf(c);
-    }
-    cards.slice().sort(function(a, b){ return seat(a) - seat(b); })
-      .forEach(function(c){ grid.appendChild(c); });
-  }
-  mount.addEventListener('click', function(e){
-    if (e.target.closest('.pk-clear')) {
-      // This button is destroyed by the tip rewrite inside pick(), so note where
-      // the keyboard should land before it goes. Without this the browser drops
-      // focus on <body> and the next Tab restarts from the logo. Same bug that
-      // was fixed for the reviews Load more / Show less buttons in 6c8fbf8.
-      var pressed = mount.querySelector('.pk-chip[aria-pressed="true"]');
-      pick(null);
-      if (pressed) pressed.focus();
-      return;
-    }
-    var c = e.target.closest('.pk-chip');
-    if (c) pick(c.getAttribute('aria-pressed')==='true' ? null : c.getAttribute('data-load'));
-  });
-})();
-</script>
+<script src="cards.js" defer></script>
+<script src="picker.js" defer></script>
 <script>
 // Homepage: top photo rotation, card photo swiping, specs fold on phones.
 (function(){
@@ -1226,50 +1161,6 @@ html:root [style="color:var(--gray-600);margin-bottom:20px;"] { color: #bbc2cb !
     }
     if (document.readyState === 'complete') plan(); else window.addEventListener('load', plan);
   }
-
-  // Cards: swipe or arrow through three photos.
-  Array.prototype.forEach.call(document.querySelectorAll('.tc-pics'), function(p){
-    var rail = p.querySelector('.tc-rail');
-    var ds = p.querySelectorAll('.tc-dots i');
-    // The browser's own lazy loading fetches photos thousands of pixels early, so
-    // photos two and three are held back until this card is actually on screen.
-    function wakeRail(){
-      Array.prototype.forEach.call(rail.querySelectorAll('img[data-src]'), function(im){
-        im.src = im.getAttribute('data-src'); im.removeAttribute('data-src');
-      });
-    }
-    if ('IntersectionObserver' in window) {
-      var seen = new IntersectionObserver(function(es){
-        if (es.some(function(e){ return e.isIntersecting; })) { seen.disconnect(); wakeRail(); }
-      });
-      seen.observe(p);
-    } else { wakeRail(); }
-    function at(){ return Math.round(rail.scrollLeft / (rail.clientWidth || 1)); }
-    function go(n){
-      wakeRail();
-      var c = rail.children.length;
-      rail.scrollTo({ left: ((n + c) % c) * rail.clientWidth, behavior: still ? 'auto' : 'smooth' });
-    }
-    rail.addEventListener('scroll', function(){
-      var n = at();
-      Array.prototype.forEach.call(ds, function(d, k){ d.classList.toggle('is-on', k === n); });
-    }, { passive: true });
-    p.querySelector('.tc-prev').addEventListener('click', function(){ go(at() - 1); });
-    p.querySelector('.tc-next').addEventListener('click', function(){ go(at() + 1); });
-    rail.addEventListener('keydown', function(e){
-      if (e.key === 'ArrowRight') { e.preventDefault(); go(at() + 1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(at() - 1); }
-    });
-  });
-
-  // Specs and rates ship open, so they read in full without JavaScript and on
-  // computers; on phones they start folded behind a tap.
-  var mq = window.matchMedia && matchMedia('(max-width: 640px)');
-  function fold(){
-    Array.prototype.forEach.call(document.querySelectorAll('.tc-more'), function(d){ d.open = !(mq && mq.matches); });
-  }
-  fold();
-  if (mq && mq.addEventListener) mq.addEventListener('change', fold);
 })();
 </script>
 </body>

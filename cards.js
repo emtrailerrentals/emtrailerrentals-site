@@ -1,7 +1,7 @@
 /* Fleet-card photos and specs fold, for the county and city trailer pages.
    Lifted verbatim from the homepage's inline script in templates/index.html,
-   which keeps its own copy -- this file is not loaded there, so nothing is
-   bound twice. Does nothing on a page with no .tc-pics. */
+   which now loads this file instead of carrying its own copy. Does nothing
+   on a page with no .tc-pics. */
 (function(){
   if (!document.querySelector('.tc-pics')) return;
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
