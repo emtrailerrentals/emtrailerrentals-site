@@ -115,7 +115,13 @@ def main():
             with open(src, encoding="utf-8-sig") as f:
                 content = f.read()
             # Fleet cards first: what they emit contains price tokens.
-            content = trailer_cards.expand(content, "templates/" + rel.replace(os.sep, "/"))
+            # The manifest's own checks raise ValueError, and each one is worded
+            # to say what to change. Printed as a traceback they read as a crash,
+            # so say them plainly instead.
+            try:
+                content = trailer_cards.expand(content, "templates/" + rel.replace(os.sep, "/"))
+            except ValueError as e:
+                fail(str(e))
             for k, v in tokens.items():
                 content = content.replace("{{" + k + "}}", v)
             if "{{" in content:

@@ -1,5 +1,6 @@
 {
-  "_comment": "Every trailer the site sells, described once. scripts/trailer_cards.py renders these into the fleet grid of every city and county page and the homepage, where each template carries a {{TRAILER_CARDS}} or {{TRAILER_CARDS:Place}} token. To add a trailer: add an entry here with its three photos, give it prices in the Google Sheet, and rebuild. Do not hand-write cards into the pages again. 'order' sets the order it appears in; 'hauls' feeds the I-need-to-haul picker: each entry is a load id from picker.js's LOADS list mapped to where this trailer ranks for that load, 1 being offered first. Leave a load out and the trailer is not offered for it. An entry here gets a trailer its cards on all 18 pages and its place in the chooser, and that is ALL it gets. A new trailer is not finished until these are also done by hand: the homepage hero slides and fleet tiles in templates/index.html; the Trailers nav dropdown, inline in every template; BOOK_CONV and GA4_TRAILERS in templates/chat-widget.js; llms.txt; the trailer's own detail page; and the tip prose in picker.js, which recommends trailers in words. Extending this file to cover those has not been done.",
+  "_comment": "Every trailer the site sells, described once. scripts/trailer_cards.py renders these into eight places: the fleet card grid on all 18 city, county and home pages ({{TRAILER_CARDS}} / {{TRAILER_CARDS:Place}}), the Trailers dropdown in the header of all 43 templates ({{TRAILER_NAV}}), the homepage fleet strip ({{TRAILER_TILES}}) and hero slideshow ({{TRAILER_HERO}}), the Google Ads and GA4 click-tracking tables in templates/chat-widget.js ({{TRAILER_BOOK_CONV}} / {{TRAILER_GA4}}), and the two trailer lists in llms.txt ({{TRAILER_LLMS_PRICES}} / {{TRAILER_LLMS_LINKS}}). To add a trailer: add an entry here with its photos and thumbnail, give it prices in the Google Sheet, create its Google Ads conversion action and paste the label into 'tracking', and rebuild. Do not hand-write any of those blocks into a page again. 'order' sets the order it appears in everywhere. 'hauls' feeds the I-need-to-haul picker: a load id from picker.js's LOADS mapped to where this trailer ranks for that load, 1 being offered first; leave a load out and it is not offered for it. 'hero' is optional -- only trailers given one join the homepage slideshow, which is a rotation of the photogenic few rather than the whole fleet. 'tracking.match' is the list of URL fragments that identify this trailer's bookings; the build checks that each trailer's own booking URL and page path are credited to itself and refuses to build if they are not. Still done by hand, on purpose: the trailer's own detail page, the per-load tip prose in picker.js, which recommends trailers in words, and every sentence that counts the fleet in words -- 'fleet_word' below is what makes the build stop and list those when the count changes.",
+  "fleet_word": "six",
   "icons": {
     "size": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M3 8h18v8H3z\"/><path d=\"M7 8v3M11 8v4M15 8v3M19 8v4\"/></svg>",
     "capacity": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 6a3 3 0 116 0M5 8h14l2 12H3z\"/></svg>",
@@ -10,14 +11,25 @@
       "order": 0,
       "id": "trailer-utility",
       "name": "7'×14' Utility Trailer",
+      "short_name": "Utility Trailer",
       "tagline": "Landscaping, ATVs, farm equipment",
       "rail_label": "7'×14' Utility Trailer",
+      "nav_note": "7&times;14 open deck",
       "alt_local": "7x14 utility trailer",
       "size": "14' × 7'",
       "capacity": "1,945<small> lb</small>",
+      "llms_spec": "7'×14' open deck, 1,945 lb capacity",
       "price_token": "UTILITY",
       "page": "/utility-trailer-rental/",
       "booking": "https://emtrailerrentals.hqrent.com/utility-trailer/04e9dc31-3923-48",
+      "tracking": {
+        "ads_label": "AW-18032854621/W79jCOqx-bscEN2M3pZD",
+        "ga4_label": "utility-trailer",
+        "match": [
+          "utility-trailer"
+        ]
+      },
+      "thumb": "/images/thumbs/Utility-trailer.jpg",
       "photos": [
         {
           "src": "/images/home/utility-trailer-800.jpg",
@@ -46,14 +58,25 @@
       "order": 1,
       "id": "trailer-enclosed",
       "name": "24ft Enclosed Trailer",
+      "short_name": "Enclosed Trailer",
       "tagline": "Moving, cargo &amp; contractor hauling",
       "rail_label": "24ft Enclosed Trailer",
+      "nav_note": "24 ft cargo, lockable",
       "alt_local": "24ft enclosed trailer",
       "size": "24' × 8'6\"",
       "capacity": "6,130<small> lb</small>",
+      "llms_spec": "24ft, 6,130 lb capacity, lockable & weather-protected",
       "price_token": "ENCLOSED",
       "page": "/enclosed-trailer-rental/",
       "booking": "https://emtrailerrentals.hqrent.com/enclosed-trailer/881c61b9-4056-46",
+      "tracking": {
+        "ads_label": "AW-18032854621/5MEtCIC_-bscEN2M3pZD",
+        "ga4_label": "enclosed-trailer",
+        "match": [
+          "enclosed-trailer"
+        ]
+      },
+      "thumb": "/images/thumbs/enclosed-side.jpg",
       "photos": [
         {
           "src": "/images/home/enclosed-side-800.jpg",
@@ -83,14 +106,31 @@
       "order": 2,
       "id": "trailer-dump",
       "name": "7×14 Dump Trailer 14k",
+      "short_name": "Dump Trailer",
       "tagline": "Debris removal, landscaping, construction",
       "rail_label": "7×14 Dump Trailer 14k",
+      "nav_note": "7&times;14, 14,000 lb",
       "alt_local": "14k dump trailer",
       "size": "14' × 7'",
       "capacity": "9,800<small> lb</small>",
+      "llms_spec": "7×14, 14,000 lb GVWR / 9,800 lb payload, hydraulic dump",
       "price_token": "DUMP",
       "page": "/dump-trailer-rental/",
       "booking": "https://emtrailerrentals.hqrent.com/dump-trailer/fd6c01d8-f15f-4c",
+      "tracking": {
+        "ads_label": "AW-18032854621/Xd8WCP2--bscEN2M3pZD",
+        "ga4_label": "dump-trailer",
+        "match": [
+          "dump-trailer"
+        ]
+      },
+      "thumb": "/images/thumbs/hero-dump2.jpg",
+      "hero": {
+        "base": "/images/home/hero-dump2",
+        "width": 1200,
+        "height": 900,
+        "alt": "7x14 dump trailer with the bed raised, hitched to a white pickup"
+      },
       "photos": [
         {
           "src": "/images/home/hero-dump2-800.jpg",
@@ -119,14 +159,31 @@
       "order": 3,
       "id": "trailer-car-hauler",
       "name": "8.5×22 Car Hauler",
+      "short_name": "Car Hauler",
       "tagline": "Cars, trucks, UTVs, flatbed loads",
       "rail_label": "8.5×22 Car Hauler",
+      "nav_note": "8.5&times;22 flatbed",
       "alt_local": "8.5x22 car hauler",
       "size": "22' × 8.5'",
       "capacity": "~7,000<small> lb</small>",
+      "llms_spec": "Lamar 8.5×22, 9,990 lb GVWR (~7,000 lb payload), drive-over fenders, slide-out ramps",
       "price_token": "CAR_HAULER",
       "page": "/car-hauler-rental/",
       "booking": "https://emtrailerrentals.hqrent.com/car-hauler-trailers/0dea4ea1-4884-4e",
+      "tracking": {
+        "ads_label": "AW-18032854621/HAOjCJmKscwcEN2M3pZD",
+        "ga4_label": "car-hauler",
+        "match": [
+          "car-hauler"
+        ]
+      },
+      "thumb": "/images/thumbs/car-hauler-front.jpg",
+      "hero": {
+        "base": "/images/home/car-hauler-front",
+        "width": 1200,
+        "height": 900,
+        "alt": "8.5x22 Lamar car hauler trailer hitched to a pickup, mountains behind it"
+      },
       "photos": [
         {
           "src": "/images/home/car-hauler-front-800.jpg",
@@ -156,14 +213,32 @@
       "order": 4,
       "id": "trailer-enclosed-car-hauler",
       "name": "8.5×20 Enclosed Car Hauler",
+      "short_name": "Enclosed Car Hauler",
       "tagline": "Cars under cover, moving, equipment",
       "rail_label": "8.5×20 Enclosed Car Hauler",
+      "nav_note": "8.5&times;20 V-nose",
       "alt_local": "8.5x20 enclosed car hauler",
       "size": "20' × 8.5'",
       "capacity": "~6,500<small> lb</small>",
+      "llms_spec": "Look ST DLX 8.5×20, 9,900 lb GVWR (~6,500 lb max load), V-nose, rear ramp with extension flap",
       "price_token": "ENCLOSED_20",
       "page": "/enclosed-car-hauler-rental/",
       "booking": "https://emtrailerrentals.hqrent.com/enclosed-trailer/d9586049-e0ed-47",
+      "tracking": {
+        "ads_label": "AW-18032854621/ZXi4CJbzgLEdEN2M3pZD",
+        "ga4_label": "enclosed-20",
+        "match": [
+          "enclosed-trailer/d9586049",
+          "enclosed-car-hauler"
+        ]
+      },
+      "thumb": "/images/thumbs/enclosed-ch-front-angle.jpg",
+      "hero": {
+        "base": "/images/home/enclosed-ch-front-angle",
+        "width": 1200,
+        "height": 676,
+        "alt": "White 8.5x20 V-nose enclosed car hauler trailer"
+      },
       "photos": [
         {
           "src": "/images/home/enclosed-ch-front-angle-800.jpg",
@@ -192,14 +267,32 @@
       "order": 5,
       "id": "trailer-equipment",
       "name": "22×8.5 Equipment Trailer 14k",
+      "short_name": "Equipment Trailer",
       "tagline": "Skid steers, excavators, tractors",
       "rail_label": "22×8.5 Equipment Trailer 14k",
+      "nav_note": "8.5&times;22, 14,000 lb",
       "alt_local": "8.5x22 equipment trailer",
       "size": "22' × 8.5'",
       "capacity": "10,200<small> lb</small>",
+      "llms_spec": "2025 RawMaxx Stealth X 22×8.5, 14,000 lb GVWR (10,200 lb payload), dovetail slide-out ramps, 12,000 lb winch",
       "price_token": "RAWMAX_6",
       "page": "/equipment-trailer-rental/",
       "booking": "https://emtrailerrentals.hqrent.com/car-hauler-trailers/6dc475ce-434c-43",
+      "tracking": {
+        "ads_label": "AW-18032854621/FTsOCJnzgLEdEN2M3pZD",
+        "ga4_label": "rawmax-6",
+        "match": [
+          "car-hauler-trailers/6dc475ce",
+          "equipment-trailer"
+        ]
+      },
+      "thumb": "/images/thumbs/rawmaxx-side-road.jpg",
+      "hero": {
+        "base": "/images/home/rawmaxx-side-road",
+        "width": 1200,
+        "height": 676,
+        "alt": "RawMaxx 22ft 14k equipment trailer with a wood deck"
+      },
       "photos": [
         {
           "src": "/images/home/rawmaxx-side-road-800.jpg",

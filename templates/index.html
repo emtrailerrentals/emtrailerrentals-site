@@ -185,13 +185,7 @@ html:root [style="color:var(--gray-600);margin-bottom:20px;"] { color: #bbc2cb !
     <div class="nav-dropdown">
       <button type="button" class="nav-dropdown-toggle" aria-expanded="false">Trailers<svg class="nav-caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="nav-dropdown-menu">
-        <a href="/utility-trailer-rental/"><strong>Utility Trailer</strong><span>7&times;14 open deck</span></a>
-        <a href="/enclosed-trailer-rental/"><strong>Enclosed Trailer</strong><span>24 ft cargo, lockable</span></a>
-        <a href="/dump-trailer-rental/"><strong>Dump Trailer</strong><span>7&times;14, 14,000 lb</span></a>
-        <a href="/car-hauler-rental/"><strong>Car Hauler</strong><span>8.5&times;22 flatbed</span></a>
-        <a href="/enclosed-car-hauler-rental/"><strong>Enclosed Car Hauler</strong><span>8.5&times;20 V-nose</span></a>
-        <a href="/equipment-trailer-rental/"><strong>Equipment Trailer</strong><span>8.5&times;22, 14,000 lb</span></a>
-        <a class="nav-dropdown-all" href="/#trailers">Compare all six &rarr;</a>
+{{TRAILER_NAV}}
       </div>
     </div>
     <a href="/blog/">Blog</a>
@@ -227,10 +221,7 @@ html:root [style="color:var(--gray-600);margin-bottom:20px;"] { color: #bbc2cb !
     </div>
   </div>
   <div class="hs-photo">
-    <img src="/images/home/hero-dump2-hero.jpg" srcset="/images/home/hero-dump2-800.jpg 800w, /images/home/hero-dump2-hero.jpg 1200w" sizes="(max-width: 760px) 100vw, 58vw" width="1200" height="900" alt="7x14 dump trailer with the bed raised, hitched to a white pickup" class="hs-slide is-on" fetchpriority="high" decoding="async" data-name="7×14 Dump Trailer 14k" data-price="${{DUMP_DAY}}/day" data-href="#trailer-dump">
-    <img data-src="/images/home/car-hauler-front-hero.jpg" data-srcset="/images/home/car-hauler-front-800.jpg 800w, /images/home/car-hauler-front-hero.jpg 1200w" sizes="(max-width: 760px) 100vw, 58vw" width="1200" height="900" alt="8.5x22 Lamar car hauler trailer hitched to a pickup, mountains behind it" class="hs-slide" decoding="async" data-name="8.5×22 Car Hauler" data-price="${{CAR_HAULER_DAY}}/day" data-href="#trailer-car-hauler">
-    <img data-src="/images/home/enclosed-ch-front-angle-hero.jpg" data-srcset="/images/home/enclosed-ch-front-angle-800.jpg 800w, /images/home/enclosed-ch-front-angle-hero.jpg 1200w" sizes="(max-width: 760px) 100vw, 58vw" width="1200" height="676" alt="White 8.5x20 V-nose enclosed car hauler trailer" class="hs-slide" decoding="async" data-name="8.5×20 Enclosed Car Hauler" data-price="${{ENCLOSED_20_DAY}}/day" data-href="#trailer-enclosed-car-hauler">
-    <img data-src="/images/home/rawmaxx-side-road-hero.jpg" data-srcset="/images/home/rawmaxx-side-road-800.jpg 800w, /images/home/rawmaxx-side-road-hero.jpg 1200w" sizes="(max-width: 760px) 100vw, 58vw" width="1200" height="676" alt="RawMaxx 22ft 14k equipment trailer with a wood deck" class="hs-slide" decoding="async" data-name="22×8.5 Equipment Trailer 14k" data-price="${{RAWMAX_6_DAY}}/day" data-href="#trailer-equipment">
+{{TRAILER_HERO}}
     <a class="hs-cap" href="#trailer-dump"><strong>7×14 Dump Trailer 14k</strong> <span class="hs-cap-price">${{DUMP_DAY}}/day</span> <span class="hs-cap-see">See it ›</span></a>
     <div class="hs-dots" role="group" aria-label="Choose a trailer photo"></div>
   </div>
@@ -241,12 +232,7 @@ html:root [style="color:var(--gray-600);margin-bottom:20px;"] { color: #bbc2cb !
   <div class="fleet-strip-in">
     <p class="fleet-strip-lbl">Our six trailers · tap one to jump to it</p>
     <div class="fleet-tiles">
-      <a class="fleet-tile" href="#trailer-utility"><img src="/images/thumbs/Utility-trailer.jpg" width="320" height="240" alt="" loading="lazy" decoding="async"><span class="fleet-tile-name">7'×14' Utility Trailer</span><span class="fleet-tile-price">${{UTILITY_DAY}}/day</span></a>
-      <a class="fleet-tile" href="#trailer-enclosed"><img src="/images/thumbs/enclosed-side.jpg" width="320" height="240" alt="" loading="lazy" decoding="async"><span class="fleet-tile-name">24ft Enclosed Trailer</span><span class="fleet-tile-price">${{ENCLOSED_DAY}}/day</span></a>
-      <a class="fleet-tile" href="#trailer-dump"><img src="/images/thumbs/hero-dump2.jpg" width="320" height="240" alt="" loading="lazy" decoding="async"><span class="fleet-tile-name">7×14 Dump Trailer 14k</span><span class="fleet-tile-price">${{DUMP_DAY}}/day</span></a>
-      <a class="fleet-tile" href="#trailer-car-hauler"><img src="/images/thumbs/car-hauler-front.jpg" width="320" height="240" alt="" loading="lazy" decoding="async"><span class="fleet-tile-name">8.5×22 Car Hauler</span><span class="fleet-tile-price">${{CAR_HAULER_DAY}}/day</span></a>
-      <a class="fleet-tile" href="#trailer-enclosed-car-hauler"><img src="/images/thumbs/enclosed-ch-front-angle.jpg" width="320" height="240" alt="" loading="lazy" decoding="async"><span class="fleet-tile-name">8.5×20 Enclosed Car Hauler</span><span class="fleet-tile-price">${{ENCLOSED_20_DAY}}/day</span></a>
-      <a class="fleet-tile" href="#trailer-equipment"><img src="/images/thumbs/rawmaxx-side-road.jpg" width="320" height="240" alt="" loading="lazy" decoding="async"><span class="fleet-tile-name">22×8.5 Equipment Trailer 14k</span><span class="fleet-tile-price">${{RAWMAX_6_DAY}}/day</span></a>
+{{TRAILER_TILES}}
     </div>
   </div>
 </nav>

@@ -348,14 +348,7 @@
   // The 8.5x20 enclosed car hauler shares the /enclosed-trailer/ path with the 24ft,
   // so match its booking id first, and its page path for generic Book Online links.
   const BOOK_CONV = [
-    { match: 'enclosed-trailer/d9586049', send_to: 'AW-18032854621/ZXi4CJbzgLEdEN2M3pZD', value: {{ENCLOSED_20_DAY_RAW}} },
-    { match: 'car-hauler-trailers/6dc475ce', send_to: 'AW-18032854621/FTsOCJnzgLEdEN2M3pZD', value: {{RAWMAX_6_DAY_RAW}} },
-    { match: 'equipment-trailer', send_to: 'AW-18032854621/FTsOCJnzgLEdEN2M3pZD', value: {{RAWMAX_6_DAY_RAW}} },
-    { match: 'enclosed-car-hauler', send_to: 'AW-18032854621/ZXi4CJbzgLEdEN2M3pZD', value: {{ENCLOSED_20_DAY_RAW}} },
-    { match: 'utility-trailer',  send_to: 'AW-18032854621/W79jCOqx-bscEN2M3pZD', value: {{UTILITY_DAY_RAW}} },
-    { match: 'dump-trailer',     send_to: 'AW-18032854621/Xd8WCP2--bscEN2M3pZD', value: {{DUMP_DAY_RAW}} },
-    { match: 'enclosed-trailer', send_to: 'AW-18032854621/5MEtCIC_-bscEN2M3pZD', value: {{ENCLOSED_DAY_RAW}} },
-    { match: 'car-hauler',       send_to: 'AW-18032854621/HAOjCJmKscwcEN2M3pZD', value: {{CAR_HAULER_DAY_RAW}} },
+{{TRAILER_BOOK_CONV}}
     // Last, so it only catches a generic Book Now that matched no trailer: the
     // Utah County page is an ad destination whose CTAs all point at the HQRent
     // root. $80 is a fixed midpoint of the day rates, not any one trailer's price.
@@ -383,14 +376,7 @@
   // Google Ads.
   const GA4_ID = 'G-WFGVJC7784';
   const GA4_TRAILERS = [
-    ['enclosed-trailer/d9586049', 'enclosed-20'],
-    ['car-hauler-trailers/6dc475ce', 'rawmax-6'],
-    ['equipment-trailer', 'rawmax-6'],
-    ['enclosed-car-hauler', 'enclosed-20'],
-    ['utility-trailer', 'utility-trailer'],
-    ['dump-trailer', 'dump-trailer'],
-    ['enclosed-trailer', 'enclosed-trailer'],
-    ['car-hauler', 'car-hauler']
+{{TRAILER_GA4}}
   ];
   document.addEventListener('click', function (e) {
     const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
