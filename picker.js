@@ -68,11 +68,31 @@
     cards.forEach(function(c){
       var rank = load ? load.fit.indexOf(c.getAttribute('data-key')) : -1;
       c.classList.toggle('is-match', rank > -1);
-      c.style.order = load ? (rank > -1 ? rank : 10) : '';
+      c.style.order = '';
     });
+    // Move the cards in the page itself, not only on screen. CSS `order` slides
+    // them about visually but leaves the keyboard tabbing through the original
+    // sequence, so what the eye sees and what Tab follows drift apart. Cards that
+    // do not fit keep their own relative order behind the ones that do, and with
+    // nothing picked every card sorts back to where it started.
+    function seat(c){
+      var r = load ? load.fit.indexOf(c.getAttribute('data-key')) : -1;
+      return r > -1 ? r : 100 + cards.indexOf(c);
+    }
+    cards.slice().sort(function(a, b){ return seat(a) - seat(b); })
+      .forEach(function(c){ grid.appendChild(c); });
   }
   mount.addEventListener('click', function(e){
-    if (e.target.closest('.pk-clear')) { pick(null); return; }
+    if (e.target.closest('.pk-clear')) {
+      // This button is destroyed by the tip rewrite inside pick(), so note where
+      // the keyboard should land before it goes. Without this the browser drops
+      // focus on <body> and the next Tab restarts from the logo. Same bug that
+      // was fixed for the reviews Load more / Show less buttons in 6c8fbf8.
+      var pressed = mount.querySelector('.pk-chip[aria-pressed="true"]');
+      pick(null);
+      if (pressed) pressed.focus();
+      return;
+    }
     var c = e.target.closest('.pk-chip');
     if (c) pick(c.getAttribute('aria-pressed')==='true' ? null : c.getAttribute('data-load'));
   });

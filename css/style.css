@@ -514,6 +514,10 @@ html { scroll-padding-top: 76px; }
 .card-grid-3 .trailer-card-full { transition: opacity .2s, filter .2s, box-shadow .2s, transform .2s; }
 .card-grid-3.pk-on .trailer-card-full { opacity: .4; filter: grayscale(.9); }
 .card-grid-3.pk-on .trailer-card-full.is-match { opacity: 1; filter: none; box-shadow: 0 0 0 3px var(--orange), var(--shadow-lg); }
+/* A faded card is still a real link you can tab to. Bring it back to full
+   strength while it holds focus, or the one thing the keyboard is pointed
+   at is the least readable thing on the page (measured 1.93:1, want 4.5:1). */
+.card-grid-3.pk-on .trailer-card-full:focus-within { opacity: 1; filter: none; }
 @media (max-width: 640px) {
   .pk-chips { gap: 8px; }
   .pk-chip { font-size: 14px; padding: 9px 14px; }

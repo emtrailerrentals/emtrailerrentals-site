@@ -231,6 +231,11 @@ html:root .pk-clear { color: #fff; }
 html:root .pk-tip { color: var(--dk-ink-2); }
 html:root .pk-tip.is-set { background: #1b2530; color: var(--dk-ink); }
 html:root .card-grid-3.pk-on .trailer-card-full:not(.is-match) { opacity: .35; }
+/* Partner to the :focus-within rule in style.css. It has to repeat the
+   html:root ... :not(.is-match) shape used in this file, because that
+   selector out-specifies the plain one and would otherwise keep the card
+   faded in dark mode -- tested, and the plain rule alone does nothing here. */
+html:root .card-grid-3.pk-on .trailer-card-full:not(.is-match):focus-within { opacity: 1; filter: none; }
 
 /* Compare table */
 html:root .spec-toggle, html:root .spec-table { background: var(--dk-card); border-color: var(--dk-line); }
