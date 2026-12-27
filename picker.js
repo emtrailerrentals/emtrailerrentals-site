@@ -88,6 +88,16 @@
     }
     cards.slice().sort(function(a, b){ return seat(a) - seat(b); })
       .forEach(function(c){ grid.appendChild(c); });
+    // Taking a card out of the page and putting it back scrolls its photo rail
+    // right back to the first photo -- but the browser fires no scroll event for
+    // that, and cards.js only repaints the little dots when one arrives. So the
+    // photo would jump back to the first while the dot stayed lit on whichever
+    // one you had swiped to. Telling each rail it scrolled makes cards.js read
+    // the real position again, whatever the browser left it at.
+    cards.forEach(function(c){
+      var rail = c.querySelector('.tc-rail');
+      if (rail) rail.dispatchEvent(new Event('scroll'));
+    });
   }
   mount.addEventListener('click', function(e){
     if (e.target.closest('.pk-clear')) {
