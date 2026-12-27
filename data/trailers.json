@@ -1,0 +1,231 @@
+{
+  "_comment": "Every trailer the site sells, described once. scripts/trailer_cards.py renders these into the fleet grid of every city and county page and the homepage, where each template carries a {{TRAILER_CARDS}} or {{TRAILER_CARDS:Place}} token. To add a trailer: add an entry here with its three photos, give it prices in the Google Sheet, and rebuild. Do not hand-write cards into the pages again. 'order' sets the order it appears in; 'hauls' feeds the I-need-to-haul picker.",
+  "icons": {
+    "size": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M3 8h18v8H3z\"/><path d=\"M7 8v3M11 8v4M15 8v3M19 8v4\"/></svg>",
+    "capacity": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 6a3 3 0 116 0M5 8h14l2 12H3z\"/></svg>",
+    "booking": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><path d=\"M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z\"/></svg>"
+  },
+  "trailers": {
+    "utility": {
+      "order": 0,
+      "id": "trailer-utility",
+      "name": "7'×14' Utility Trailer",
+      "tagline": "Landscaping, ATVs, farm equipment",
+      "rail_label": "7'×14' Utility Trailer",
+      "alt_local": "7x14 utility trailer",
+      "size": "14' × 7'",
+      "capacity": "1,945<small> lb</small>",
+      "price_token": "UTILITY",
+      "page": "/utility-trailer-rental/",
+      "booking": "https://emtrailerrentals.hqrent.com/utility-trailer/04e9dc31-3923-48",
+      "photos": [
+        {
+          "src": "/images/home/utility-trailer-800.jpg",
+          "alt": "7x14 Utility Trailer"
+        },
+        {
+          "src": "/images/home/utility-trailer1-800.jpg",
+          "alt": "7x14 Utility Trailer, parked on a street"
+        },
+        {
+          "src": "/images/home/utility-deck-800.jpg",
+          "alt": "7x14 Utility Trailer, wood deck from above"
+        }
+      ],
+      "bullets": [
+        "Bumper pull · Flat 4 plug",
+        "Open ramp for easy loading"
+      ]
+    },
+    "enclosed": {
+      "order": 1,
+      "id": "trailer-enclosed",
+      "name": "24ft Enclosed Trailer",
+      "tagline": "Moving, cargo &amp; contractor hauling",
+      "rail_label": "24ft Enclosed Trailer",
+      "alt_local": "24ft enclosed trailer",
+      "size": "24' × 8'6\"",
+      "capacity": "6,130<small> lb</small>",
+      "price_token": "ENCLOSED",
+      "page": "/enclosed-trailer-rental/",
+      "booking": "https://emtrailerrentals.hqrent.com/enclosed-trailer/881c61b9-4056-46",
+      "photos": [
+        {
+          "src": "/images/home/enclosed-side-800.jpg",
+          "alt": "24ft Enclosed Trailer"
+        },
+        {
+          "src": "/images/home/enclosed-trailer5-800.jpg",
+          "alt": "24ft Enclosed Trailer, ramp door down with a side-by-side"
+        },
+        {
+          "src": "/images/home/enclosed-interior-800.jpg",
+          "alt": "24ft Enclosed Trailer, inside the box"
+        }
+      ],
+      "bullets": [
+        "Bumper pull · 2-5/16\" ball · round 7-pin",
+        "Weather-protected &amp; lockable",
+        "7' height"
+      ]
+    },
+    "dump": {
+      "order": 2,
+      "id": "trailer-dump",
+      "name": "7×14 Dump Trailer 14k",
+      "tagline": "Debris removal, landscaping, construction",
+      "rail_label": "7×14 Dump Trailer 14k",
+      "alt_local": "14k dump trailer",
+      "size": "14' × 7'",
+      "capacity": "9,800<small> lb</small>",
+      "price_token": "DUMP",
+      "page": "/dump-trailer-rental/",
+      "booking": "https://emtrailerrentals.hqrent.com/dump-trailer/fd6c01d8-f15f-4c",
+      "photos": [
+        {
+          "src": "/images/home/hero-dump2-800.jpg",
+          "alt": "7x14 Dump Trailer"
+        },
+        {
+          "src": "/images/home/hero-dump-800.jpg",
+          "alt": "7x14 Dump Trailer, hitched to a pickup"
+        },
+        {
+          "src": "/images/home/hero-dump7-800.jpg",
+          "alt": "7x14 Dump Trailer, loaded with mulch"
+        }
+      ],
+      "bullets": [
+        "Bumper pull · 2-5/16\" ball · round 7-pin",
+        "Hydraulic dump — fast unloading"
+      ]
+    },
+    "car-hauler": {
+      "order": 3,
+      "id": "trailer-car-hauler",
+      "name": "8.5×22 Car Hauler",
+      "tagline": "Cars, trucks, UTVs, flatbed loads",
+      "rail_label": "8.5×22 Car Hauler",
+      "alt_local": "8.5x22 car hauler",
+      "size": "22' × 8.5'",
+      "capacity": "~7,000<small> lb</small>",
+      "price_token": "CAR_HAULER",
+      "page": "/car-hauler-rental/",
+      "booking": "https://emtrailerrentals.hqrent.com/car-hauler-trailers/0dea4ea1-4884-4e",
+      "photos": [
+        {
+          "src": "/images/home/car-hauler-front-800.jpg",
+          "alt": "Lamar 8.5x22 Car Hauler"
+        },
+        {
+          "src": "/images/home/car-hauler-side-800.jpg",
+          "alt": "Lamar 8.5x22 Car Hauler, side view"
+        },
+        {
+          "src": "/images/home/car-hauler-ramps-800.jpg",
+          "alt": "Lamar 8.5x22 Car Hauler, slide-out ramps down"
+        }
+      ],
+      "bullets": [
+        "Bumper pull · 2-5/16\" ball · round 7-pin",
+        "Drive-over fenders · slide-out ramps",
+        "12,000 lb Badlands winch with wireless remote"
+      ]
+    },
+    "enclosed-car-hauler": {
+      "order": 4,
+      "id": "trailer-enclosed-car-hauler",
+      "name": "8.5×20 Enclosed Car Hauler",
+      "tagline": "Cars under cover, moving, equipment",
+      "rail_label": "8.5×20 Enclosed Car Hauler",
+      "alt_local": "8.5x20 enclosed car hauler",
+      "size": "20' × 8.5'",
+      "capacity": "~6,500<small> lb</small>",
+      "price_token": "ENCLOSED_20",
+      "page": "/enclosed-car-hauler-rental/",
+      "booking": "https://emtrailerrentals.hqrent.com/enclosed-trailer/d9586049-e0ed-47",
+      "photos": [
+        {
+          "src": "/images/home/enclosed-ch-front-angle-800.jpg",
+          "alt": "8.5x20 Look ST DLX Enclosed Car Hauler"
+        },
+        {
+          "src": "/images/home/enclosed-ch-side-door-800.jpg",
+          "alt": "8.5x20 Look ST DLX Enclosed Car Hauler, side door"
+        },
+        {
+          "src": "/images/home/enclosed-ch-interior-800.jpg",
+          "alt": "8.5x20 Look ST DLX Enclosed Car Hauler, inside the box"
+        }
+      ],
+      "bullets": [
+        "V-nose · rear ramp with extension flap",
+        "36\" side door · LED lighting"
+      ]
+    },
+    "equipment": {
+      "order": 5,
+      "id": "trailer-equipment",
+      "name": "22×8.5 Equipment Trailer 14k",
+      "tagline": "Skid steers, excavators, tractors",
+      "rail_label": "22×8.5 Equipment Trailer 14k",
+      "alt_local": "8.5x22 equipment trailer",
+      "size": "22' × 8.5'",
+      "capacity": "10,200<small> lb</small>",
+      "price_token": "RAWMAX_6",
+      "page": "/equipment-trailer-rental/",
+      "booking": "https://emtrailerrentals.hqrent.com/car-hauler-trailers/6dc475ce-434c-43",
+      "photos": [
+        {
+          "src": "/images/home/rawmaxx-side-road-800.jpg",
+          "alt": "2025 RawMaxx Stealth X 14k Equipment Trailer"
+        },
+        {
+          "src": "/images/home/rawmaxx-ramps-down-800.jpg",
+          "alt": "2025 RawMaxx Stealth X 14k Equipment Trailer, dovetail ramps down"
+        },
+        {
+          "src": "/images/home/rawmaxx-winch-800.jpg",
+          "alt": "2025 RawMaxx Stealth X 14k Equipment Trailer, 12,000 lb winch"
+        }
+      ],
+      "bullets": [
+        "Dovetail slide-out ramps · 12,000 lb winch",
+        "Bumper pull · 2-5/16\" ball · round 7-pin"
+      ]
+    }
+  },
+  "page_extra_bullets": {
+    "templates/trailer-rental-utah-county/index.html": {
+      "trailer-utility": [
+        "Lightest tow &mdash; most SUVs handle it"
+      ],
+      "trailer-enclosed": [
+        "Best for furniture and long hauls"
+      ],
+      "trailer-dump": [
+        "Cheaper than a roll-off dumpster"
+      ]
+    },
+    "templates/trailer-rental-salt-lake-county/index.html": {
+      "trailer-utility": [
+        "Lightest tow — most SUVs handle it"
+      ],
+      "trailer-enclosed": [
+        "Hauls cars — see our gallery"
+      ],
+      "trailer-dump": [
+        "Cheaper than a roll-off dumpster"
+      ],
+      "trailer-car-hauler": [
+        "Drive-over fenders fit wide vehicles"
+      ],
+      "trailer-enclosed-car-hauler": [
+        "Keeps a project car out of the weather"
+      ],
+      "trailer-equipment": [
+        "12,000 lb winch — load a dead machine"
+      ]
+    }
+  }
+}

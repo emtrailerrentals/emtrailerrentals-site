@@ -23,6 +23,12 @@ import os
 import sys
 import urllib.request
 
+# Local module, beside this file. Added to the path explicitly so the build works
+# however it is invoked -- python -I, for one, does not put the script directory
+# on sys.path, and the nightly sync must not depend on how it happens to be run.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import trailer_cards  # renders the fleet cards from data/trailers.json
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATES = os.path.join(ROOT, "templates")
 PRICES_JSON = os.path.join(ROOT, "data", "prices.json")
@@ -108,6 +114,8 @@ def main():
             rel = os.path.relpath(src, TEMPLATES)
             with open(src, encoding="utf-8-sig") as f:
                 content = f.read()
+            # Fleet cards first: what they emit contains price tokens.
+            content = trailer_cards.expand(content, "templates/" + rel.replace(os.sep, "/"))
             for k, v in tokens.items():
                 content = content.replace("{{" + k + "}}", v)
             if "{{" in content:
