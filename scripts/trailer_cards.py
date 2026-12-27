@@ -91,12 +91,33 @@ def load_vocabulary(path=None):
 
 
 def on_disk(key, what, src):
-    """Refuse a picture the manifest names that the repo does not have."""
-    path = os.path.join(os.path.dirname(HERE), src.lstrip("/").replace("/", os.sep))
+    """Refuse a picture the manifest names that the repo does not have.
+
+    Case is checked against the real directory listing, not left to the
+    filesystem. Windows does not care about it and the Linux runner that builds
+    the live site does, so `Utility-Trailer.jpg` for `Utility-trailer.jpg` would
+    pass here, pass review, and then serve a broken image to every visitor.
+    """
+    root = os.path.dirname(HERE)
+    path = os.path.join(root, src.lstrip("/").replace("/", os.sep))
     if not os.path.exists(path):
         raise ValueError(
             "trailer %r %s points at %s, which is not in the repo. Check the filename."
             % (key, what, src))
+    here, want = root, src.strip("/").split("/")
+    for i, part in enumerate(want):
+        try:
+            entries = os.listdir(here)
+        except OSError:
+            return
+        if part not in entries:
+            actual = [e for e in entries if e.lower() == part.lower()]
+            raise ValueError(
+                "trailer %r %s points at %s, but the repo spells that %r, not %r. This "
+                "machine ignores the difference and the Linux runner that builds the live "
+                "site does not, so the picture would simply not load."
+                % (key, what, src, actual[0] if actual else part, part))
+        here = os.path.join(here, part)
 
 
 def check_fleet_word(data):
@@ -184,6 +205,22 @@ def validate(data):
             raise ValueError(
                 "trailer %r needs both 'ga4_label' and a non-empty 'match' list in its "
                 "tracking, or no click on it can be told apart from any other trailer's." % key)
+        for i, m in enumerate(track["match"]):
+            # An empty fragment is a substring of everything. It sorts last among
+            # the generated rows but still above the hand-written Utah County
+            # fallback, so this one trailer would quietly collect the conversion
+            # for every generic Book Now click on the site, at its own day rate.
+            if not isinstance(m, str) or not m.strip():
+                raise ValueError(
+                    "trailer %r has a blank entry in tracking.match (number %d). A blank "
+                    "matches every booking link on the site, so this trailer would be "
+                    "credited with everyone else's bookings. Give it the part of its own "
+                    "booking URL that identifies it." % (key, i + 1))
+            if m != m.strip():
+                raise ValueError(
+                    "trailer %r has %r in tracking.match, with a space at one end. It is "
+                    "matched against the URL as written, so it would never match."
+                    % (key, m))
         for v in [track["ads_label"] or ""] + list(track["match"]) + [track["ga4_label"]]:
             if "'" in v or "\\" in v:
                 # These go straight into single-quoted JavaScript strings. Rather
@@ -222,10 +259,57 @@ def validate(data):
                     % (clash, key, rank, load))
             seen_by_load[load][rank] = key
 
+    # 'order' is not in `needed` because the first trailer's is 0, which is
+    # falsy; it gets its own check. Leaving it out used to default to 0 and put
+    # the trailer silently at the front of the nav, the cards, the tiles, the
+    # footer, the phone menu and llms.txt -- and make it the first hero slide.
+    orders = {}
+    for key, t in trailers.items():
+        o = t.get("order")
+        if not isinstance(o, int) or isinstance(o, bool) or o < 0:
+            raise ValueError(
+                "trailer %r needs an 'order': a whole number from 0 up saying where it comes "
+                "in the fleet, everywhere the fleet is listed. Without one it goes first."
+                % key)
+        if o in orders:
+            raise ValueError(
+                "trailers %r and %r both have order %d, so which of them comes first is "
+                "whatever the file happens to list first rather than a decision. Give them "
+                "different numbers." % (orders[o], key, o))
+        orders[o] = key
+
+    check_labels_unique(data)
     # Misattributed clicks before the word count: if both are wrong, the one
     # about money is the one to read first.
     check_tracking_credit(data)
     check_fleet_word(data)
+
+
+def check_labels_unique(data):
+    """No two trailers may share a conversion label or a GA4 label.
+
+    check_tracking_credit() compares trailers, so it is blind to this: each
+    trailer's booking URL still finds its own row, and the row simply carries
+    somebody else's label. It has happened here before -- an enclosed car hauler
+    page shipped with the open car hauler's label on 2026-11-02 -- and the cost
+    is not just a wrong count: the borrowed conversion action is fed bookings it
+    never earned, and the campaign has been bidding on conversions since
+    2026-11-29, so the bidding learns from them.
+    """
+    for field, what in (("ads_label", "Google Ads conversion label"),
+                        ("ga4_label", "GA4 trailer label")):
+        seen = {}
+        for t in ordered(data):
+            v = t["tracking"].get(field)
+            if not v:            # ads_label: null is the deliberate "none yet"
+                continue
+            if v in seen:
+                raise ValueError(
+                    "trailers %r and %r share the same %s. Bookings for both would be "
+                    "reported as one trailer's, and for Ads at one trailer's price. Every "
+                    "trailer needs its own conversion action -- create one for %r and paste "
+                    "its label in, or write null until you have." % (seen[v], t["key"], what, t["key"]))
+            seen[v] = t["key"]
 
 
 def check_tracking_credit(data):
@@ -414,6 +498,44 @@ def render_hero(data):
     return "\n".join(out)
 
 
+def hero_trailers(data):
+    return [t for t in ordered(data) if t.get("hero")]
+
+
+def render_hero_preload(data):
+    """The LCP preload for the first hero slide.
+
+    Hung off the same manifest entry as the slide itself, because the two have
+    to name the same picture: preloading the wrong one costs the page its
+    largest-contentful-paint head start and fetches an image nobody sees.
+    """
+    h = hero_trailers(data)
+    if not h:
+        return ""
+    b = esc(h[0]["hero"]["base"])
+    return ('<link rel="preload" as="image" href="%s-hero.jpg" imagesrcset="%s-800.jpg 800w, '
+            '%s-hero.jpg 1200w" imagesizes="(max-width: 760px) 100vw, 58vw" fetchpriority="high">'
+            % (b, b, b))
+
+
+def render_hero_caption(data):
+    """The caption under the hero, as it reads before the slideshow first ticks.
+
+    The script rewrites this from each slide's data-name/data-price as the
+    rotation moves, so the only thing written here is the first slide's -- which
+    means it has to be the first slide's, or the page opens naming one trailer
+    over a photo of another.
+    """
+    h = hero_trailers(data)
+    if not h:
+        return ""
+    t = h[0]
+    return ('    <a class="hs-cap" href="#%s"><strong>%s</strong> '
+            '<span class="hs-cap-price">${{%s_DAY}}/day</span> '
+            '<span class="hs-cap-see">See it \u203a</span></a>'
+            % (esc(t["id"]), t["name"], t["price_token"]))
+
+
 def tracking_rows(data):
     """Every (needle, trailer) pair for the two click-tracking tables, most specific first.
 
@@ -491,6 +613,8 @@ BLOCKS = {
     "{{TRAILER_NAV}}": lambda d, rel: render_nav(d, rel),
     "{{TRAILER_TILES}}": lambda d, rel: render_tiles(d),
     "{{TRAILER_HERO}}": lambda d, rel: render_hero(d),
+    "{{TRAILER_HERO_PRELOAD}}": lambda d, rel: render_hero_preload(d),
+    "{{TRAILER_HERO_CAPTION}}": lambda d, rel: render_hero_caption(d),
     "{{TRAILER_MOBILE_MENU}}": lambda d, rel: render_mobile_menu(d),
     "{{TRAILER_FOOTER}}": lambda d, rel: render_footer(d),
     "{{TRAILER_BOOK_CONV}}": lambda d, rel: render_book_conv(d),

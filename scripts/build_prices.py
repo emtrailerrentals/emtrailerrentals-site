@@ -110,6 +110,14 @@ def main():
         for name in files:
             if name == "README.md":  # folder documentation, not a template
                 continue
+            # Anything in here gets published to the site, so publish only the
+            # kinds of file the site is made of. An editor backup or a stray
+            # index.html.bak left in templates/ used to become a real page at
+            # that address, indexable and linkable, with nobody the wiser.
+            if os.path.splitext(name)[1].lower() not in (".html", ".js", ".txt", ".md", ".xml", ".json", ".css"):
+                print(f"skipping templates/{os.path.relpath(os.path.join(dirpath, name), TEMPLATES)}"
+                      f" - not a kind of file this site publishes")
+                continue
             src = os.path.join(dirpath, name)
             rel = os.path.relpath(src, TEMPLATES)
             with open(src, encoding="utf-8-sig") as f:

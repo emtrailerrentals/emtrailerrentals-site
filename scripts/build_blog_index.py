@@ -3,8 +3,17 @@
 
 Run after adding a post (and its image with build_blog_images.py):
     python3 scripts/build_blog_index.py
-Only the part of blog/index.html between the BLOG:START and BLOG:END comments,
-and the "blogPost" list in its structured data, are rewritten.
+    python3 scripts/build_prices.py
+Only the part of templates/blog/index.html between the BLOG:START and BLOG:END
+comments, and the "blogPost" list in its structured data, are rewritten.
+
+This writes the TEMPLATE, not the page. blog/index.html became a template on
+2026-12-27 so the Trailers dropdown in its header could be generated with every
+other page's. Writing the page instead would put two writers on one file: this
+one would add the new post, and the next price build -- nightly, unattended --
+would render the template straight back over it and the post would vanish from
+/blog/ while its own page stayed live, so nothing would 404 and nobody would
+notice. Run build_prices.py afterwards to put the result on the page.
 """
 import datetime, html, json, os, re
 
@@ -156,7 +165,7 @@ def schema(posts):
     return '"blogPost":[\n' + ',\n'.join(rows) + '\n  ]'
 
 def main():
-    path = os.path.join(ROOT, 'blog/index.html')
+    path = os.path.join(ROOT, 'templates/blog/index.html')
     page = open(path, encoding='utf-8').read()
     posts = sorted(json.load(open(os.path.join(ROOT, 'data/blog_posts.json'), encoding='utf-8')), key=lambda p: p['date'], reverse=True)
     block = build(posts)
@@ -165,8 +174,12 @@ def main():
     else:  # first run: replace the old banner + list section
         page = re.sub(r'<section class="hero".*?(?=<div class="cta-banner">)', lambda m: block + '\n', page, count=1, flags=re.S)
     page = re.sub(r'"blogPost":\[.*?\n  \]', lambda m: schema(posts), page, count=1, flags=re.S)
-    open(path, 'w', encoding='utf-8').write(page)
-    print(f'Rebuilt blog/index.html with {len(posts)} posts')
+    # newline='\n' explicitly: the default rewrites every line ending to the
+    # platform's, so running this on Windows and the nightly build on Linux
+    # would flip the whole file back and forth on each cycle.
+    open(path, 'w', encoding='utf-8', newline='\n').write(page)
+    print(f'Rebuilt templates/blog/index.html with {len(posts)} posts. '
+          f'Now run scripts/build_prices.py to put it on the page.')
 
 if __name__ == '__main__':
     main()

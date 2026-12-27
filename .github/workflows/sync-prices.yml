@@ -11,6 +11,11 @@ on:
       - "data/trailers.json"
       - "scripts/build_prices.py"
       - "scripts/trailer_cards.py"
+      # trailer_cards.py reads picker.js at build time, to check every trailer's
+      # loads against the ones the chooser actually has. Editing picker.js can
+      # therefore turn a passing build into a failing one, so it has to be able
+      # to trigger the build that finds out.
+      - "picker.js"
 
 permissions:
   contents: write
@@ -36,11 +41,20 @@ jobs:
         run: |
           git config user.name "price-sync-bot"
           git config user.email "actions@github.com"
-          if git diff --quiet; then
+          # Stage first, then compare the index to HEAD. `git diff --quiet`
+          # alone compares the working tree to the index and says nothing
+          # about a file git has never seen, so a build that produces a
+          # brand-new page -- a new area page, a new blog post -- would be
+          # reported as "no changes", never committed and never deployed,
+          # with the run going green. Checking `git status` instead has the
+          # opposite fault: it is non-empty for a file whose content matches
+          # but whose timestamp moved, and the commit would then fail the run
+          # with nothing to commit. Staged-vs-HEAD is true in both cases.
+          git add -A
+          if git diff --cached --quiet; then
             echo "No price changes - site already up to date."
             echo "pushed=false" >> "$GITHUB_OUTPUT"
           else
-            git add -A
             git commit -m "Auto-sync prices from Google Sheet"
             git push
             echo "pushed=true" >> "$GITHUB_OUTPUT"

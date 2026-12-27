@@ -113,7 +113,7 @@
   "slug": "enclosed-trailer-rental-utah-county-comparison",
   "title": "Enclosed Trailer Rental in Utah County: How It Compares to a National Chain",
   "headline": "Enclosed Trailer Rental in Utah County: Booking Convenience Compared",
-  "excerpt": "Compare enclosed trailer rental in Utah County: 24/7 instant online booking, $95/day published pricing, no hidden fees vs. traditional in-person rental.",
+  "excerpt": "Compare enclosed trailer rental in Utah County: 24/7 instant online booking, ${{ENCLOSED_DAY}}/day published pricing, no hidden fees vs. traditional in-person rental.",
   "date": "2026-07-13",
   "read": 4,
   "photo": "enclosed-trailer.jpg",
