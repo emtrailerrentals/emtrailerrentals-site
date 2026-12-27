@@ -1,5 +1,5 @@
 {
-  "_comment": "Every trailer the site sells, described once. scripts/trailer_cards.py renders these into the fleet grid of every city and county page and the homepage, where each template carries a {{TRAILER_CARDS}} or {{TRAILER_CARDS:Place}} token. To add a trailer: add an entry here with its three photos, give it prices in the Google Sheet, and rebuild. Do not hand-write cards into the pages again. 'order' sets the order it appears in; 'hauls' feeds the I-need-to-haul picker.",
+  "_comment": "Every trailer the site sells, described once. scripts/trailer_cards.py renders these into the fleet grid of every city and county page and the homepage, where each template carries a {{TRAILER_CARDS}} or {{TRAILER_CARDS:Place}} token. To add a trailer: add an entry here with its three photos, give it prices in the Google Sheet, and rebuild. Do not hand-write cards into the pages again. 'order' sets the order it appears in; 'hauls' feeds the I-need-to-haul picker: each entry is a load id from picker.js's LOADS list mapped to where this trailer ranks for that load, 1 being offered first. Leave a load out and the trailer is not offered for it. A new trailer is picked up automatically; only the tip prose naming trailers by hand still lives in picker.js.",
   "icons": {
     "size": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M3 8h18v8H3z\"/><path d=\"M7 8v3M11 8v4M15 8v3M19 8v4\"/></svg>",
     "capacity": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 6a3 3 0 116 0M5 8h14l2 12H3z\"/></svg>",
@@ -35,7 +35,12 @@
       "bullets": [
         "Bumper pull · Flat 4 plug",
         "Open ramp for easy loading"
-      ]
+      ],
+      "hauls": {
+        "move": 3,
+        "yard": 2,
+        "atv": 1
+      }
     },
     "enclosed": {
       "order": 1,
@@ -67,7 +72,12 @@
         "Bumper pull · 2-5/16\" ball · round 7-pin",
         "Weather-protected &amp; lockable",
         "7' height"
-      ]
+      ],
+      "hauls": {
+        "move": 1,
+        "vehicle": 4,
+        "atv": 3
+      }
     },
     "dump": {
       "order": 2,
@@ -98,7 +108,12 @@
       "bullets": [
         "Bumper pull · 2-5/16\" ball · round 7-pin",
         "Hydraulic dump — fast unloading"
-      ]
+      ],
+      "hauls": {
+        "junk": 1,
+        "yard": 1,
+        "machine": 3
+      }
     },
     "car-hauler": {
       "order": 3,
@@ -130,7 +145,12 @@
         "Bumper pull · 2-5/16\" ball · round 7-pin",
         "Drive-over fenders · slide-out ramps",
         "12,000 lb Badlands winch with wireless remote"
-      ]
+      ],
+      "hauls": {
+        "vehicle": 1,
+        "atv": 2,
+        "machine": 2
+      }
     },
     "enclosed-car-hauler": {
       "order": 4,
@@ -161,7 +181,12 @@
       "bullets": [
         "V-nose · rear ramp with extension flap",
         "36\" side door · LED lighting"
-      ]
+      ],
+      "hauls": {
+        "move": 2,
+        "vehicle": 3,
+        "atv": 4
+      }
     },
     "equipment": {
       "order": 5,
@@ -192,7 +217,11 @@
       "bullets": [
         "Dovetail slide-out ramps · 12,000 lb winch",
         "Bumper pull · 2-5/16\" ball · round 7-pin"
-      ]
+      ],
+      "hauls": {
+        "vehicle": 2,
+        "machine": 1
+      }
     }
   },
   "page_extra_bullets": {

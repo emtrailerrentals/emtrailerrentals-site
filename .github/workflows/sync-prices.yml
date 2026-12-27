@@ -8,7 +8,9 @@ on:
     paths:
       - "templates/**"
       - "data/prices.json"
+      - "data/trailers.json"
       - "scripts/build_prices.py"
+      - "scripts/trailer_cards.py"
 
 permissions:
   contents: write
