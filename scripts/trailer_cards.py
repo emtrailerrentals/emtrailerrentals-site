@@ -59,6 +59,23 @@ def esc(v):
             .replace(">", "&gt;").replace('"', "&quot;"))
 
 
+def js_str(v):
+    """For anything going inside a single-quoted JavaScript string literal.
+
+    The phone menu is built by concatenating single-quoted strings in
+    chat-widget.js, and esc() deliberately leaves the apostrophe alone because
+    every trailer here is named like 7'x14'. Put such a name in that menu
+    unescaped and the literal closes early: the file stops parsing, and since
+    .nav-links is display:none below 1101px, the phone loses its whole
+    navigation while the desktop nav still looks perfect.
+
+    Escaping, not refusing, because an apostrophe in a trailer's name is
+    ordinary here -- unlike one in a URL path or a conversion label, which
+    validate() does refuse as a typo.
+    """
+    return str(v).replace("\\", "\\\\").replace("'", "\\'")
+
+
 def load(path=MANIFEST):
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
@@ -205,6 +222,17 @@ def validate(data):
             raise ValueError(
                 "trailer %r needs both 'ga4_label' and a non-empty 'match' list in its "
                 "tracking, or no click on it can be told apart from any other trailer's." % key)
+        # A bare string here iterates as characters, and four of the six trailers
+        # hold a single fragment today, so writing "dump-trailer" for
+        # ["dump-trailer"] is one missing bracket away. Each character then
+        # becomes its own needle: 'd', 'u', 'm', 'p' match almost every URL on
+        # the site, and this trailer collects everybody's conversions.
+        if not isinstance(track["match"], list):
+            raise ValueError(
+                "trailer %r has tracking.match as %s, not a list. Write it as a list even "
+                "for one fragment -- [\"%s\"] -- or each character becomes a separate "
+                "thing to match and this trailer is credited with the whole site's bookings."
+                % (key, type(track["match"]).__name__, track["match"]))
         for i, m in enumerate(track["match"]):
             # An empty fragment is a substring of everything. It sorts last among
             # the generated rows but still above the hand-written Utah County
@@ -221,6 +249,16 @@ def validate(data):
                     "trailer %r has %r in tracking.match, with a space at one end. It is "
                     "matched against the URL as written, so it would never match."
                     % (key, m))
+        # The same padding trap as match, on the two labels. A conversion label
+        # with a stray space is reported to Google as written and simply never
+        # matches the action, and it is invisible in review.
+        for field in ("ads_label", "ga4_label"):
+            v = track.get(field)
+            if isinstance(v, str) and v != v.strip():
+                raise ValueError(
+                    "trailer %r has %r as its %s, with a space at one end. It is sent to "
+                    "Google exactly as written, so it would quietly match nothing."
+                    % (key, v, field))
         for v in [track["ads_label"] or ""] + list(track["match"]) + [track["ga4_label"]]:
             if "'" in v or "\\" in v:
                 # These go straight into single-quoted JavaScript strings. Rather
@@ -581,7 +619,7 @@ def render_mobile_menu(data):
     """
     return "\n".join(
         "      '<a href=\"%s\">%s \u2014 ${{%s_DAY}}/day</a>' +"
-        % (esc(t["page"]), t["short_name"], t["price_token"])
+        % (js_str(esc(t["page"])), js_str(t["short_name"]), t["price_token"])
         for t in ordered(data))
 
 

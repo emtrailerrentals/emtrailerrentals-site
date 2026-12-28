@@ -16,6 +16,10 @@ on:
       # therefore turn a passing build into a failing one, so it has to be able
       # to trigger the build that finds out.
       - "picker.js"
+      # Every photo the manifest names is checked at build time, filename case
+      # included, so a renamed or deleted image can turn a passing build into a
+      # failing one. Without this, that only shows up as a red run at 3am.
+      - "images/**"
 
 permissions:
   contents: write

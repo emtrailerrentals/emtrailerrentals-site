@@ -15,7 +15,7 @@ would render the template straight back over it and the post would vanish from
 /blog/ while its own page stayed live, so nothing would 404 and nobody would
 notice. Run build_prices.py afterwards to put the result on the page.
 """
-import datetime, html, json, os, re
+import datetime, html, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://emtrailerrentals.rent'
@@ -164,20 +164,69 @@ def schema(posts):
         }, ensure_ascii=False, separators=(',', ':')))
     return '"blogPost":[\n' + ',\n'.join(rows) + '\n  ]'
 
+def fail(msg):
+    sys.exit('BLOG INDEX BUILD FAILED: ' + msg)
+
+
+def check(posts):
+    """Refuse what would publish quietly wrong rather than fail."""
+    for p in posts:
+        # A tag outside TAGS gets no filter button, so the post is reachable
+        # only under 'All posts' -- and because the newest post is also the
+        # featured card, picking any topic hides that too.
+        if p['tag'] not in TAGS:
+            fail('post %r has tag %r, which is not one of the filter buttons.'
+                 '\n  The buttons are built from TAGS in this script: %s.'
+                 '\n  Use one of those, or add the new one to TAGS, or the post shows up'
+                 ' under "All posts" only.' % (p['slug'], p['tag'], ', '.join(TAGS)))
+        # The card and the BlogPosting schema both point at these two files.
+        # Missing, they render as broken images and a rich result whose
+        # required image 404s -- and the build stays green.
+        for img in ('images/blog/%s.jpg' % p['slug'], 'images/blog/%s-640.jpg' % p['slug']):
+            if not os.path.exists(os.path.join(ROOT, img.replace('/', os.sep))):
+                fail('post %r has no %s.'
+                     '\n  Run scripts/build_blog_images.py first, or the card and the'
+                     ' BlogPosting schema both point at an image that is not there.'
+                     % (p['slug'], img))
+
+
 def main():
     path = os.path.join(ROOT, 'templates/blog/index.html')
-    page = open(path, encoding='utf-8').read()
+    # newline='' keeps the file's own line endings out of Python's hands, so
+    # this script never rewrites all of them. Pinning them either way fights
+    # git: this repo has core.autocrlf=true and no .gitattributes, so git
+    # checks the template out with CRLF on Windows, and writing LF left it
+    # reported as modified forever with an empty diff -- which quietly breaks
+    # the CR/LF check this repo relies on, where a plain diff and an
+    # --ignore-cr-at-eol diff have to agree.
+    with open(path, encoding='utf-8', newline='') as f:
+        page = f.read()
+    eol = '\r\n' if '\r\n' in page else '\n'
+    page = page.replace('\r\n', '\n')
     posts = sorted(json.load(open(os.path.join(ROOT, 'data/blog_posts.json'), encoding='utf-8')), key=lambda p: p['date'], reverse=True)
+    check(posts)
     block = build(posts)
-    if '<!-- BLOG:START' in page:
-        page = re.sub(r'<!-- BLOG:START.*?<!-- BLOG:END -->\n', lambda m: block, page, flags=re.S)
-    else:  # first run: replace the old banner + list section
-        page = re.sub(r'<section class="hero".*?(?=<div class="cta-banner">)', lambda m: block + '\n', page, count=1, flags=re.S)
-    page = re.sub(r'"blogPost":\[.*?\n  \]', lambda m: schema(posts), page, count=1, flags=re.S)
-    # newline='\n' explicitly: the default rewrites every line ending to the
-    # platform's, so running this on Windows and the nightly build on Linux
-    # would flip the whole file back and forth on each cycle.
-    open(path, 'w', encoding='utf-8', newline='\n').write(page)
+    # Both rewrites are checked. The old else-branch here looked for
+    # '<section class="hero"', which this file has not contained since the
+    # BLOG markers were introduced, so a missing marker fell through to a
+    # substitution that matched nothing: the script printed success having
+    # updated the schema but not the cards, leaving the page advertising
+    # posts it had no cards for -- and since this file is now the source of
+    # truth, the next build renders that divergence onto the live page
+    # instead of overwriting it.
+    page, n = re.subn(r'<!-- BLOG:START.*?<!-- BLOG:END -->\n', lambda m: block, page, flags=re.S)
+    if n != 1:
+        fail('found %d BLOG:START..BLOG:END blocks in templates/blog/index.html, expected 1.'
+             '\n  Both markers have to be there, each on its own line, or the cards cannot'
+             ' be replaced. Restore them from git.' % n)
+    page, n = re.subn(r'"blogPost":\[.*?\n  \]', lambda m: schema(posts), page, count=1, flags=re.S)
+    if n != 1:
+        fail('could not find the "blogPost" list in the structured data of'
+             ' templates/blog/index.html.'
+             '\n  The cards would have been updated and the schema left stale, telling'
+             ' Google about a different set of posts. Restore it from git.')
+    with open(path, 'w', encoding='utf-8', newline='') as f:
+        f.write(page.replace('\n', eol))
     print(f'Rebuilt templates/blog/index.html with {len(posts)} posts. '
           f'Now run scripts/build_prices.py to put it on the page.')
 

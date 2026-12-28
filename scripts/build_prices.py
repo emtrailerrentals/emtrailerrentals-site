@@ -75,9 +75,20 @@ def from_sheet(url):
         if not name:
             continue
         try:
-            prices[name] = {p: int(row[p].replace("$", "").replace(",", "")) for p in ("day", "week", "month")}
+            parsed = {p: int(row[p].replace("$", "").replace(",", "")) for p in ("day", "week", "month")}
         except (KeyError, ValueError) as e:
             fail(f"bad row for '{name}': {e} (need numeric day, week, month columns)")
+        # Two rows for one trailer used to mean the last one silently won, and
+        # whichever price that was got published everywhere and sent to Google
+        # Ads as the conversion value. A duplicate is usually a half-finished
+        # edit in the Sheet, so stop rather than pick one.
+        if name in prices and prices[name] != parsed:
+            fail(f"the Sheet has two different rows for '{name}': "
+                 f"${prices[name]['day']}/{prices[name]['week']}/{prices[name]['month']} and "
+                 f"${parsed['day']}/{parsed['week']}/{parsed['month']}. "
+                 f"Delete or fix one of them -- otherwise whichever comes last wins, "
+                 f"and that price goes on every page and to Google Ads as the booking value.")
+        prices[name] = parsed
     return prices
 
 
